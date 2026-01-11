@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India | Coaching Sales Masterclass</title>
+    <style>
+        :root {
+            /* Education Theme: Orange for Energy/Learning, Slate for Professionalism */
+            --primary: #f97316; 
+            --primary-dark: #c2410c;
+            --primary-light: #fdba74;
+            --secondary: #0f172a; 
+            --accent: #10b981; /* WhatsApp Green */
+            --bg-color: #fff7ed;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --sidebar-width: 280px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* --- SIDEBAR --- */
+        #sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--secondary) 0%, #1e293b 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .brand {
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: -0.5px;
+            background: rgba(0,0,0,0.2);
+        }
+        .brand span { color: var(--primary); }
+
+        .progress-container { padding: 1rem 1.5rem; background: rgba(0,0,0,0.2); }
+        .progress-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 5px; display: flex; justify-content: space-between; }
+        .progress-bar-bg { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+        .progress-bar-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.5s ease; }
+
+        .nav-links { list-style: none; padding: 1rem 0; }
+        .nav-item {
+            padding: 0.85rem 1.5rem; cursor: pointer; transition: all 0.2s; font-size: 0.95rem;
+            display: flex; align-items: center; gap: 12px; color: #94a3b8; border-left: 3px solid transparent;
+        }
+        .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+        .nav-item.active { background: linear-gradient(90deg, rgba(249, 115, 22, 0.1) 0%, transparent 100%); color: white; border-left-color: var(--primary); }
+        .nav-check { font-size: 10px; opacity: 0; transition: opacity 0.3s; color: var(--accent); margin-left: auto; }
+        .nav-item.completed .nav-check { opacity: 1; }
+
+        /* --- MAIN CONTENT --- */
+        #main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 2.5rem;
+            max-width: 1200px;
+            padding-bottom: 100px;
+        }
+
+        section { display: none; }
+        section.active { display: block; animation: slideInRight 0.4s ease; }
+
+        h1 { font-size: 2.5rem; color: var(--secondary); margin-bottom: 0.5rem; letter-spacing: -1px; }
+        h2 { font-size: 1.8rem; color: var(--primary-dark); margin: 2rem 0 1rem; }
+        h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--secondary); font-weight: 700; }
+        p { line-height: 1.7; margin-bottom: 1rem; color: var(--text-main); }
+        .subtitle { color: #64748b; font-size: 1.2rem; margin-bottom: 2.5rem; font-weight: 300; }
+
+        /* --- CARDS & UI ELEMENTS --- */
+        .card {
+            background: var(--card-bg); border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid #e2e8f0; transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .card.highlight { border-left: 5px solid var(--primary); background: linear-gradient(to right, #fff7ed, #ffffff); }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
+        /* Calculator */
+        .calc-dashboard {
+            background: var(--secondary); color: white; padding: 2rem; border-radius: 16px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+        .range-wrap { margin-bottom: 1.5rem; }
+        input[type=range] { width: 100%; cursor: pointer; accent-color: var(--primary); }
+        .big-stat { font-size: 3rem; font-weight: 800; color: var(--primary); line-height: 1; }
+        .stat-label { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Flip Cards - LIGHT MODE UPDATE */
+        .flip-container { perspective: 1000px; height: 260px; cursor: pointer; }
+        .flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-container:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back {
+            position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 12px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 1px solid #e2e8f0;
+        }
+        .flip-front { background: white; }
+        .flip-back { background: #fff7ed; color: var(--text-main); transform: rotateY(180deg); border: 2px solid var(--primary); }
+
+        /* Dojo Chat */
+        .dojo-container { background: white; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; max-width: 800px; margin: 0 auto; }
+        .dojo-header { padding: 10px 20px; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; display:flex; justify-content: space-between; align-items: center;}
+        .chat-screen { height: 350px; background: #f8fafc; padding: 20px; overflow-y: auto; }
+        .bubble { padding: 12px 18px; border-radius: 18px; margin-bottom: 15px; max-width: 85%; position: relative; animation: popIn 0.3s ease; font-size: 0.95rem; }
+        .bubble-client { background: #e2e8f0; color: var(--secondary); border-bottom-left-radius: 4px; }
+        .bubble-you { background: var(--primary); color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+        .dojo-controls { padding: 20px; background: white; border-top: 1px solid #e2e8f0; }
+        .choice-btn { width: 100%; padding: 12px; margin-bottom: 8px; border: 2px solid #e2e8f0; background: white; border-radius: 8px; cursor: pointer; text-align: left; transition: all 0.2s; color: var(--text-main); }
+        .choice-btn:hover { border-color: var(--primary); background: #fff7ed; }
+
+        /* Scripts Accordion */
+        .script-item { border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; background: white; overflow: hidden; }
+        .script-header { padding: 1rem; cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; background: #fff; }
+        .script-header:hover { background: #f8fafc; color: var(--primary-dark); }
+        .script-content { display: none; padding: 1.5rem; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+        .script-content.open { display: block; }
+        .script-text { font-family: monospace; white-space: pre-wrap; background: white; padding: 1rem; border: 1px dashed #cbd5e1; border-radius: 6px; font-size: 0.9rem; line-height: 1.6; }
+
+        /* Buttons */
+        .btn { padding: 0.8rem 2rem; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: transform 0.1s; }
+        .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-copy { background: var(--secondary); font-size: 0.8rem; padding: 0.5rem 1rem; margin-top: 10px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #sidebar { transform: translateX(-100%); }
+            #sidebar.open { transform: translateX(0); }
+            #main-content { margin-left: 0; padding: 1.5rem; padding-top: 4rem; }
+            .calc-dashboard { grid-template-columns: 1fr; }
+        }
+        
+        /* Mobile Header */
+        .mobile-header { display: none; padding: 1rem; background: var(--secondary); color: white; justify-content: space-between; align-items: center; position: fixed; top: 0; width: 100%; z-index: 1001; }
+        @media (max-width: 768px) { .mobile-header { display: flex; } }
+    </style>
+</head>
+<body>
+
+<div class="mobile-header">
+    <div style="font-weight:700;">DeeCode<span>India</span></div>
+    <button onclick="document.getElementById('sidebar').classList.toggle('open')" style="background:none; border:none; color:white; font-size:1.5rem;">☰</button>
+</div>
+
+<nav id="sidebar">
+    <div class="brand">DeeCode <span>India</span></div>
+    <div class="progress-container">
+        <div class="progress-label"><span>Playbook Progress</span> <span id="progress-text">0%</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    </div>
+    <ul class="nav-links">
+        <li class="nav-item active" onclick="navigate('intro')">1. The Opportunity <span class="nav-check">✔</span></li>
+        <li class="nav-item" onclick="navigate('roi')">2. ROI Calculator <span class="nav-check">✔</span></li>
+        <li class="nav-item" onclick="navigate('ecosystem')">3. Growth Ecosystem <span class="nav-check">✔</span></li>
+        <li class="nav-item" onclick="navigate('tech')">4. Tech Stack <span class="nav-check">✔</span></li>
+        <li class="nav-item" onclick="navigate('addons')">5. Growth Engines <span class="nav-check">✔</span></li>
+        <li class="nav-item" onclick="navigate('pricing')">6. Pricing Strategy <span class="nav-check">✔</span></li>
+        <li class="nav-item" onclick="navigate('scripts')">7. Outreach Scripts <span class="nav-check">✔</span></li>
+        <li class="nav-item" onclick="navigate('dojo')">8. Negotiation Dojo <span class="nav-check">✔</span></li>
+        <li class="nav-item" onclick="navigate('delivery')">9. Delivery & QBR <span class="nav-check">✔</span></li>
+        <li style="margin-top:20px; border-top:1px solid #334155; padding-top:10px;">
+            <a href="index.html" style="color:#94a3b8; text-decoration:none; padding-left:1.5rem; font-size:0.9rem;">&larr; Back to Hub</a>
+        </li>
+    </ul>
+</nav>
+
+<main id="main-content">
+
+    <!-- 1. INTRO -->
+    <section id="intro" class="active">
+        <h1>Selling to Coaching Institutes</h1>
+        <p class="subtitle">From JEE/NEET centers to English Speaking courses, this is a volume game in India.</p>
+
+        <div class="card highlight animate-pop">
+            <div style="display:flex; gap:15px; align-items:start;">
+                <div style="font-size:2.5rem;">🎓</div>
+                <div>
+                    <h3>Why this Niche?</h3>
+                    <p>In India, education is an obsession. Parents spend lakhs on fees but panic if their child misses a class. Institutes run on manual registers and chaos.</p>
+                    <p><strong>The Opportunity:</strong> You aren't selling a "website". You are selling <strong>"Automated Peace of Mind"</strong> for parents and <strong>"Admin Freedom"</strong> for directors.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3>The 3 Pillars of Coaching Business</h3>
+        <p>To sell smart, you must address one of these three problems:</p>
+        <div class="card-grid">
+            <div class="card">
+                <h4>1. Acquisition (New Admissions)</h4>
+                <p><strong>Problem:</strong> "We get inquiries but they don't join."</p>
+                <p><strong>Your Solution:</strong> Mobile-First Landing Pages + Lead CRM + Auto-follow up WhatsApp bot.</p>
+            </div>
+            <div class="card" style="border-left:4px solid var(--accent);">
+                <h4>2. Retention (Trust)</h4>
+                <p><strong>Problem:</strong> "Parents feel disconnected."</p>
+                <p><strong>Your Solution:</strong> Real-time attendance alerts & marks portal.</p>
+            </div>
+            <div class="card">
+                <h4>3. Operations (Fees)</h4>
+                <p><strong>Problem:</strong> "Late fees & cash handling."</p>
+                <p><strong>Your Solution:</strong> Automated SMS reminders & UPI integration.</p>
+            </div>
+        </div>
+        <button class="btn" onclick="markComplete('intro'); navigate('roi')">Next: The ROI Engine &rarr;</button>
+    </section>
+
+    <!-- 2. ROI CALCULATOR -->
+    <section id="roi">
+        <h1>The Business Case (ROI)</h1>
+        <p class="subtitle">Show them the money they are losing on admin inefficiencies.</p>
+
+        <div class="calc-dashboard">
+            <div>
+                <h3 style="color:white; margin-top:0;">Institute Data</h3>
+                
+                <div class="range-wrap">
+                    <label>Total Students</label>
+                    <input type="range" id="studentCount" min="50" max="1000" value="200" step="10" oninput="calcROI()">
+                    <div style="text-align:right; font-weight:bold; color:var(--primary-light);"><span id="studentDisp">200</span> Students</div>
+                </div>
+
+                <div class="range-wrap">
+                    <label>Admin Hours Wasted/Day (Calls/Attendance)</label>
+                    <input type="range" id="adminHours" min="1" max="10" value="3" oninput="calcROI()">
+                    <div style="text-align:right; font-weight:bold; color:var(--primary-light);"><span id="hoursDisp">3</span> Hours</div>
+                </div>
+
+                <div class="range-wrap">
+                    <label>Receptionist Salary (Monthly)</label>
+                    <input type="range" id="salary" min="10000" max="50000" value="15000" step="1000" oninput="calcROI()">
+                    <div style="text-align:right; font-weight:bold; color:var(--primary-light);">₹<span id="salaryDisp">15,000</span></div>
+                </div>
+            </div>
+
+            <div style="text-align:center; display:flex; flex-direction:column; justify-content:center;">
+                <div class="stat-label">Admin Money Wasted (Yearly)</div>
+                <div class="big-stat">₹<span id="wastedMoney">0</span></div>
+                <p style="margin-top:1rem; opacity:0.8;">
+                    Your System Cost: <strong>₹35,000</strong> (One-time)<br>
+                    Pays for itself in: <strong style="color:white; text-decoration:underline;" id="roiMonths">0</strong> months.
+                </p>
+            </div>
+        </div>
+
+        <div class="pro-tip-box" style="margin-top:2rem; background:#fff7ed; border:1px solid var(--primary); padding:1rem; border-radius:8px;">
+            <strong>💡 Sales Trick:</strong> "Sir, you are paying your receptionist ₹1.8 Lakhs a year just to mark registers. My software does it for ₹35k once."
+        </div>
+
+        <button class="btn" style="margin-top:1rem;" onclick="markComplete('roi'); navigate('ecosystem')">Next: Growth Ecosystem &rarr;</button>
+    </section>
+
+    <!-- 3. GROWTH ECOSYSTEM (NEW) -->
+    <section id="ecosystem">
+        <h1>Our Growth Ecosystem</h1>
+        <p class="subtitle">We don't just build websites; we build Growth Engines. Here is the full offering.</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>🚀 Fast Mobile Website</h3>
+                <p>90% of students/parents search on Mobile. We build <strong>Google PageSpeed 100/100</strong> sites.</p>
+                <ul style="font-size:0.9rem; color:#64748b;">
+                    <li>Instant Load Time (< 1 sec)</li>
+                    <li>SEO Optimized Structure</li>
+                    <li>"Call Now" Sticky Buttons</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>📍 Google Maps Domination</h3>
+                <p>We optimize your <strong>Google My Business (GMB)</strong> profile to rank #1 in local search.</p>
+                <ul style="font-size:0.9rem; color:#64748b;">
+                    <li>Review Management Widget</li>
+                    <li>Photo/Update Posting</li>
+                    <li>Local Keywords (e.g., "NEET Coaching near me")</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🤖 Automation Tools</h3>
+                <p>Reduce manual work by 80% with our integrated tools.</p>
+                <ul style="font-size:0.9rem; color:#64748b;">
+                    <li>WhatsApp API for Attendance</li>
+                    <li>Automated Fee Reminders</li>
+                    <li>Inquiry CRM (Never lose a lead)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <button class="btn" style="margin-top:1rem;" onclick="markComplete('ecosystem'); navigate('tech')">Next: Tech Stack &rarr;</button>
+    </section>
+
+    <!-- 4. TECH STACK -->
+    <section id="tech">
+        <h1>Tech Stack Battle (Light Mode)</h1>
+        <p class="subtitle">Why your custom solution beats a standard website.</p>
+
+        <div class="card-grid">
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div style="font-size:3rem; margin-bottom:10px;">📋</div>
+                        <h3>Old Way</h3>
+                        <p>Paper Registers & Excel</p>
+                        <small>Click to see problem</small>
+                    </div>
+                    <div class="flip-back">
+                        <h3>The Problem</h3>
+                        <p>Lost data, no backups, parents have no visibility, manual SMS is expensive.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div style="font-size:3rem; margin-bottom:10px;">📱</div>
+                        <h3>New Way</h3>
+                        <p>LMS + WhatsApp API</p>
+                        <small>Click to see solution</small>
+                    </div>
+                    <div class="flip-back">
+                        <h3>The Solution</h3>
+                        <p><strong>Attendance:</strong> QR Code Scanner.<br>
+                        <strong>Alerts:</strong> Auto-WhatsApp to Parent.<br>
+                        <strong>Fee Reminders:</strong> Automated links.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div style="font-size:3rem; margin-bottom:10px;">🐌</div>
+                        <h3>Old Site</h3>
+                        <p>Wordpress / Wix</p>
+                        <small>Click to see problem</small>
+                    </div>
+                    <div class="flip-back">
+                        <h3>The Problem</h3>
+                        <p>Slow loading (5s+), gets hacked easily, bloated code hurts SEO ranking.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <div style="font-size:3rem; margin-bottom:10px;">⚡</div>
+                        <h3>Your Site</h3>
+                        <p>Custom HTML / React</p>
+                        <small>Click to see solution</small>
+                    </div>
+                    <div class="flip-back">
+                        <h3>The Solution</h3>
+                        <p><strong>Speed:</strong> 0.5s Load Time.<br>
+                        <strong>Security:</strong> Unhackable static files.<br>
+                        <strong>SEO:</strong> Perfect semantic structure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" style="margin-top:2rem;" onclick="markComplete('tech'); navigate('addons')">Next: Smart Add-ons &rarr;</button>
+    </section>
+
+    <!-- 5. ADD-ONS -->
+    <section id="addons">
+        <h1>Growth Engines (Smart Upselling)</h1>
+        <p class="subtitle">Don't sell "features". Sell "Business Solutions". This is how you increase deal value.</p>
+
+        <div class="card-grid">
+            <!-- Addon 1 -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>💸 The "Revenue Recovery" System</h3>
+                    <span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:4px; font-size:0.8rem;">+ ₹15,000</span>
+                </div>
+                <p><strong>The Pitch:</strong> "Sir, calling parents for late fees is awkward. Let the system do it."</p>
+                <p><strong>The Tech:</strong> Automated WhatsApp message sent 3 days before due date with a Razorpay/UPI payment link. 
+                <br><em>(Result: 40% faster collections).</em></p>
+            </div>
+
+            <!-- Addon 2 -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>📝 The "Mock Test" Monetizer</h3>
+                    <span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:4px; font-size:0.8rem;">+ ₹20,000</span>
+                </div>
+                <p><strong>The Pitch:</strong> "Why limit tests to your students? Sell your mock tests to outsiders."</p>
+                <p><strong>The Tech:</strong> A secure test portal where outsiders can pay ₹500 to take a specialized mock exam.
+                <br><em>(Result: New revenue stream).</em></p>
+            </div>
+
+            <!-- Addon 3 -->
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>📹 The "Hybrid Class" Vault</h3>
+                    <span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:4px; font-size:0.8rem;">+ ₹25,000</span>
+                </div>
+                <p><strong>The Pitch:</strong> "Don't lose students who are sick or traveling. Give them recording access."</p>
+                <p><strong>The Tech:</strong> A simple video library (Vimeo/YouTube Private embed) protected by login.
+                <br><em>(Result: Higher retention).</em></p>
+            </div>
+        </div>
+
+        <button class="btn" style="margin-top:1rem;" onclick="markComplete('addons'); navigate('pricing')">Next: Pricing Strategy &rarr;</button>
+    </section>
+
+    <!-- 6. PRICING -->
+    <section id="pricing">
+        <h1>Pricing Strategy (INR)</h1>
+        <p class="subtitle">Indian clients are price-sensitive. Structure it carefully.</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>Standard Website</h3>
+                <div class="big-stat" style="font-size:2.5rem;">₹25,000</div>
+                <p style="color:#64748b;">One-time Setup</p>
+                <hr style="border:0; border-top:1px solid #eee; margin:1rem 0;">
+                <ul style="list-style:none; line-height:2;">
+                    <li>✅ 5-Page Informational Website</li>
+                    <li>✅ Contact Form</li>
+                    <li>✅ Google Maps Integration</li>
+                    <li>❌ No Student Login</li>
+                </ul>
+            </div>
+
+            <div class="card highlight">
+                <div style="background:var(--primary); color:white; padding:4px 8px; border-radius:4px; font-size:0.8rem; display:inline-block; margin-bottom:10px;">HIGH DEMAND</div>
+                <h3>Smart Institute Suite</h3>
+                <div class="big-stat" style="font-size:2.5rem;">₹45,000</div>
+                <p style="color:#64748b;">One-time Setup</p>
+                <hr style="border:0; border-top:1px solid #eee; margin:1rem 0;">
+                <ul style="list-style:none; line-height:2;">
+                    <li>✅ <strong>Everything in Standard</strong></li>
+                    <li>✅ <strong>Student Login Portal</strong></li>
+                    <li>✅ <strong>QR Code Attendance</strong></li>
+                    <li>✅ <strong>WhatsApp Alert Integration</strong></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Recurring Revenue (AMC)</h3>
+            <p><strong>Charge ₹8,000 - ₹12,000 per year</strong> for:</p>
+            <ul>
+                <li>Server Hosting & Database Maintenance.</li>
+                <li>WhatsApp API Credits Management.</li>
+                <li>Data Backup (Student records are precious).</li>
+            </ul>
+        </div>
+
+        <button class="btn" onclick="markComplete('pricing'); navigate('scripts')">Next: Outreach Scripts &rarr;</button>
+    </section>
+
+    <!-- 7. OUTREACH SCRIPTS -->
+    <section id="scripts">
+        <h1>Outreach Scripts (5 Full Scripts)</h1>
+        <p class="subtitle">Exact words to use to book meetings.</p>
+
+        <!-- Script 1 -->
+        <div class="script-item">
+            <div class="script-header" onclick="toggleScript(this)">
+                <span>🐴 1. The "Trojan Horse" (Google Maps) - Cold Visit</span> <span>▼</span>
+            </div>
+            <div class="script-content">
+                <span style="background:#fef3c7; color:#92400e; padding:2px 6px; border-radius:4px; font-size:0.8rem;">Context: Walk-in to the reception</span>
+                <div class="script-text"><strong>You:</strong> "Namaste. I am a neighbor, living in [Area]. I was searching for 'Best Coaching for Class 10' on Google Maps to refer a relative, but your institute wasn't showing up in the top 3 list."
+
+<strong>Receptionist:</strong> "Oh, really?"
+
+<strong>You:</strong> "Yes. [Competitor Name] is showing up because they have their 'Reviews' optimized. You guys are actually better, but Google doesn't know that. 
+
+I can fix your Google Maps listing right now in 10 minutes for free, so you start getting those inquiries. Is the Director/Manager free for 5 mins?"
+
+<em>(Once you are in with the Director to fix Maps, you transition to: "By the way, I also noticed you are using paper registers for attendance...")</em></div>
+                <button class="btn btn-copy" onclick="copyText(this)">Copy Script</button>
+            </div>
+        </div>
+
+        <!-- Script 2 -->
+        <div class="script-item">
+            <div class="script-header" onclick="toggleScript(this)">
+                <span>📞 2. The Cold Call (Gatekeeper Bypass)</span> <span>▼</span>
+            </div>
+            <div class="script-content">
+                <div class="script-text"><strong>Receptionist:</strong> "Hello, [Institute Name]."
+
+<strong>You:</strong> "Hi, this is [Name]. I'm calling regarding a technical issue with your student enrollment forms online. It might be stopping parents from registering."
+
+<strong>Receptionist:</strong> "Oh, what issue?"
+
+<strong>You:</strong> "It's a bit technical related to the server response. It's better if I tell the Director or the person in charge of admissions directly so they can note it down. Are they available?"</div>
+                <button class="btn btn-copy" onclick="copyText(this)">Copy Script</button>
+            </div>
+        </div>
+
+        <!-- Script 3 -->
+        <div class="script-item">
+            <div class="script-header" onclick="toggleScript(this)">
+                <span>👔 3. The Cold Call (Director Pitch)</span> <span>▼</span>
+            </div>
+            <div class="script-content">
+                <div class="script-text"><strong>Director:</strong> "Yes, tell me."
+
+<strong>You:</strong> "Namaste Sir. I am [Name], a developer from [City]. I help coaching centers automate their admin work. 
+
+Right now, how much time does your staff spend answering calls from parents asking 'Did my child reach class?' or 'What are the test marks?'"
+
+<strong>Director:</strong> "Quite a lot, actually."
+
+<strong>You:</strong> "Exactly. I have built a system that sends this info via WhatsApp automatically the moment a student enters the class. It saves about 20 hours a week for your staff and parents love the safety updates.
+
+I'm in your area on Tuesday. Can I drop by for 10 minutes to show you a demo on my phone?"</div>
+                <button class="btn btn-copy" onclick="copyText(this)">Copy Script</button>
+            </div>
+        </div>
+
+        <!-- Script 4 -->
+        <div class="script-item">
+            <div class="script-header" onclick="toggleScript(this)">
+                <span>📱 4. WhatsApp / LinkedIn Message</span> <span>▼</span>
+            </div>
+            <div class="script-content">
+                <div class="script-text">"Hi [Director Name],
+
+I noticed [Competitor Institute] recently launched a 'Parent Portal' app. This is becoming a standard expectation for parents in [City] to track their child's progress.
+
+I build these systems specifically for coaching institutes. My system includes:
+1. QR Code Attendance (Auto WhatsApp to Parent)
+2. Fee Reminders (Auto SMS)
+3. Online Test Marks View
+
+I can implement this for [Institute Name] in just 3 days.
+
+Here is a 30-second video of how it works: [Link]
+
+Let me know if you'd like to see a live demo?"</div>
+                <button class="btn btn-copy" onclick="copyText(this)">Copy Script</button>
+            </div>
+        </div>
+
+        <!-- Script 5 -->
+        <div class="script-item">
+            <div class="script-header" onclick="toggleScript(this)">
+                <span>📧 5. The Follow-Up (After no reply)</span> <span>▼</span>
+            </div>
+            <div class="script-content">
+                <div class="script-text"><strong>Subject:</strong> 20 Admin Hours
+
+Hi [Name],
+
+I emailed you last week about automating your attendance system. 
+
+I assume you are busy preparing for the upcoming exam season. That is actually why I'm following up – my system is designed to free up your reception desk during peak times so they can focus on New Admissions instead of Attendance data entry.
+
+Are you open to a 5-minute chat this Friday?"</div>
+                <button class="btn btn-copy" onclick="copyText(this)">Copy Script</button>
+            </div>
+        </div>
+
+        <button class="btn" onclick="markComplete('scripts'); navigate('dojo')">Next: The Negotiation Dojo &rarr;</button>
+    </section>
+
+    <!-- 8. NEGOTIATION DOJO (10 SCENARIOS) -->
+    <section id="dojo">
+        <h1>The Negotiation Dojo 2.0 🥋</h1>
+        <p class="subtitle">Practice these 10 common Indian market scenarios.</p>
+
+        <div class="dojo-container">
+            <div class="dojo-header">
+                <strong>Scenario:</strong>
+                <select id="scenario-selector" onchange="loadScenario()">
+                    <option value="0">1. "Too Expensive"</option>
+                    <option value="1">2. "My Nephew will do it"</option>
+                    <option value="2">3. "We use Excel"</option>
+                    <option value="3">4. "Parents don't use tech"</option>
+                    <option value="4">5. "I'll think about it"</option>
+                    <option value="5">6. "We are too small"</option>
+                    <option value="6">7. "Is data safe?"</option>
+                    <option value="7">8. "Send Proposal"</option>
+                    <option value="8">9. "What about support?"</option>
+                    <option value="9">10. "Free Trial?"</option>
+                </select>
+            </div>
+            <div class="chat-screen" id="chat-screen">
+                <!-- Content loaded by JS -->
+            </div>
+            <div class="dojo-controls" id="dojo-controls">
+                <!-- Content loaded by JS -->
+            </div>
+        </div>
+        <div id="game-feedback" style="display:none; margin-top:1rem; padding:1rem; border-radius:8px;"></div>
+
+        <button class="btn" style="margin-top:2rem;" onclick="markComplete('dojo'); navigate('delivery')">Next: Delivery & QBR &rarr;</button>
+    </section>
+
+    <!-- 9. DELIVERY -->
+    <section id="delivery">
+        <h1>Delivery & Long Term Retention</h1>
+        <p class="subtitle">How to keep the client paying you for years.</p>
+
+        <div class="card">
+            <h3>The QBR Strategy (Quarterly Business Review)</h3>
+            <p>Don't just take the money and vanish. Every 3 months, meet the Director for 15 mins.</p>
+            <ul>
+                <li><strong>Show Stats:</strong> "Sir, your system sent 1,500 attendance alerts this quarter."</li>
+                <li><strong>Show Savings:</strong> "That saved your staff approx 50 hours of phone calls."</li>
+                <li><strong>Pitch New Features:</strong> "Now that attendance is stable, should we turn on the Fee Collection module?"</li>
+            </ul>
+        </div>
+
+        <div class="card highlight">
+            <h3>The "Referral" Ask</h3>
+            <p>Wait 2 weeks. If the system is working, ask this:</p>
+            <div class="script-text" style="padding:1rem; border:1px dashed #ccc; background:#fff;">
+                "Sir, I'm glad the system is saving time. Do you know other institute owners in your circle (maybe non-competitors like Music/Dance classes) who need this? I give a ₹2,000 commission for referrals."
+            </div>
+        </div>
+
+        <button class="btn" onclick="markComplete('delivery'); alert('Course Completed! Go close some deals!')">🎓 Finish Course</button>
+    </section>
+
+</main>
+
+<script>
+    // --- NAVIGATION LOGIC ---
+    let progress = {
+        'intro': true, 'roi': false, 'tech': false, 'addons': false,
+        'pricing': false, 'scripts': false, 'dojo': false, 'delivery': false
+    };
+
+    function navigate(pageId) {
+        document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        const navItem = document.querySelector(`.nav-item[onclick="navigate('${pageId}')"]`);
+        if(navItem) navItem.classList.add('active');
+
+        if(window.innerWidth <= 768) document.getElementById('sidebar').classList.remove('open');
+        window.scrollTo(0,0);
+        
+        if(pageId === 'intro') markComplete('intro');
+    }
+
+    function markComplete(pageId) {
+        if(!progress[pageId]) {
+            progress[pageId] = true;
+            updateProgressBar();
+            const navItem = document.querySelector(`.nav-item[onclick="navigate('${pageId}')"]`);
+            if(navItem) navItem.classList.add('completed');
+        }
+    }
+
+    function updateProgressBar() {
+        const total = Object.keys(progress).length;
+        const completed = Object.values(progress).filter(v => v).length;
+        const percent = Math.round((completed / total) * 100);
+        document.getElementById('progress-fill').style.width = percent + '%';
+        document.getElementById('progress-text').innerText = percent + '%';
+    }
+
+    // --- CALCULATOR LOGIC ---
+    function calcROI() {
+        const students = parseInt(document.getElementById('studentCount').value);
+        const hours = parseInt(document.getElementById('adminHours').value);
+        const salary = parseInt(document.getElementById('salary').value);
+
+        document.getElementById('studentDisp').innerText = students;
+        document.getElementById('hoursDisp').innerText = hours;
+        document.getElementById('salaryDisp').innerText = salary.toLocaleString();
+
+        const hourlyRate = salary / 200; 
+        const dailyWaste = hourlyRate * hours;
+        const yearlyWaste = dailyWaste * 25 * 12;
+        
+        const roi = 35000 / (dailyWaste * 25);
+
+        document.getElementById('wastedMoney').innerText = Math.round(yearlyWaste).toLocaleString();
+        document.getElementById('roiMonths').innerText = roi < 1 ? "less than 1" : roi.toFixed(1);
+    }
+
+    // --- SCRIPT TOGGLE ---
+    function toggleScript(header) {
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('span:last-child');
+        content.classList.toggle('open');
+        arrow.innerText = content.classList.contains('open') ? '▲' : '▼';
+    }
+
+    function copyText(btn) {
+        const text = btn.previousElementSibling.innerText;
+        navigator.clipboard.writeText(text);
+        btn.innerText = "Copied!";
+        setTimeout(() => btn.innerText = "Copy Script", 2000);
+    }
+
+    // --- DOJO GAME DATA & LOGIC ---
+    const scenarios = [
+        {
+            q: "₹45,000 is too much! My nephew said he can make a website for ₹5,000 on WordPress.",
+            options: [
+                {t: "A: \"Sir, a ₹5,000 website is just a digital brochure. This is a Software that saves salary. Does your nephew know WhatsApp API?\"", r: "✅ WIN: You reframed 'Cost' to 'Investment' and challenged the tech.", w: true},
+                {t: "B: \"Okay sir, what is your budget? I can give a discount if you pay cash.\"", r: "❌ FAIL: You dropped price immediately. You showed desperation.", w: false},
+                {t: "C: \"But my quality is better. WordPress is slow.\"", r: "⚠️ WEAK: Technical features don't sell. Money benefits sell.", w: false}
+            ]
+        },
+        {
+            q: "We are already using Excel and Registers. It works fine for us.",
+            options: [
+                {t: "A: \"Excel is free, but it doesn't send WhatsApp alerts to parents. That trust is what gets you new admissions.\"", r: "✅ WIN: You focused on the 'Parent Experience' benefit.", w: true},
+                {t: "B: \"Excel is outdated technology. You need to upgrade.\"", r: "❌ FAIL: Never insult the client's current process.", w: false},
+                {t: "C: \"But Excel takes a lot of time, right?\"", r: "⚠️ WEAK: They already said it works fine. Dig deeper into the 'Parent' angle.", w: false}
+            ]
+        },
+        {
+            q: "Parents in this area are not tech-savvy. They won't use an app.",
+            options: [
+                {t: "A: \"That's exactly why I use WhatsApp automation. Everyone knows how to read a WhatsApp message. No app download needed.\"", r: "✅ WIN: You removed the friction (App Download) from the equation.", w: true},
+                {t: "B: \"We can teach them how to use it.\"", r: "❌ FAIL: Admin doesn't want extra work teaching parents.", w: false},
+                {t: "C: \"It's very simple to use.\"", r: "⚠️ WEAK: Simple for you is not simple for them.", w: false}
+            ]
+        },
+        {
+            q: "I need to talk to my partner/investor about this expense.",
+            options: [
+                {t: "A: \"No problem. What specific questions do you think they will have about the ROI?\"", r: "✅ WIN: You are arming them with answers.", w: true},
+                {t: "B: \"Okay, let me know when you decide.\"", r: "❌ FAIL: You lost control. You will never hear back.", w: false},
+                {t: "C: \"Can we get them on a call right now?\"", r: "⚠️ AGGRESSIVE: Might work, but risky.", w: false}
+            ]
+        },
+        {
+            q: "We are too small. We only have 50 students.",
+            options: [
+                {t: "A: \"That is the best time to start. If you automate now, you can grow to 200 without hiring more staff.\"", r: "✅ WIN: You sold 'Scalability'.", w: true},
+                {t: "B: \"I can give you a discount for small size.\"", r: "❌ FAIL: Don't devalue your work.", w: false},
+                {t: "C: \"Okay, call me when you are big.\"", r: "❌ FAIL: Walking away money.", w: false}
+            ]
+        },
+        {
+            q: "Is my student data safe? What if you sell it?",
+            options: [
+                {t: "A: \"We sign a Non-Disclosure Agreement (NDA). Also, the data is on Google Cloud servers, encrypted just like bank data.\"", r: "✅ WIN: Legal + Technical assurance.", w: true},
+                {t: "B: \"Trust me sir, I won't do that.\"", r: "❌ FAIL: 'Trust me' is not a strategy.", w: false},
+                {t: "C: \"Who would buy student data anyway?\"", r: "❌ FAIL: Insulting/Dismissive.", w: false}
+            ]
+        },
+        {
+            q: "Send me a proposal on WhatsApp, I will check.",
+            options: [
+                {t: "A: \"Sure. I'll send the pricing. But to make the proposal accurate, do you want the WhatsApp module or just the website?\"", r: "✅ WIN: Keeps the conversation alive with a question.", w: true},
+                {t: "B: \"Okay sent.\"", r: "❌ FAIL: This is a brush-off. They won't read it.", w: false},
+                {t: "C: \"No, let's decide now.\"", r: "⚠️ AGGRESSIVE.", w: false}
+            ]
+        },
+        {
+            q: "What if something breaks? Will you charge for support?",
+            options: [
+                {t: "A: \"The AMC (Annual Fee) covers all technical bugs. You have complete peace of mind for 12 months.\"", r: "✅ WIN: Explains the value of the AMC.", w: true},
+                {t: "B: \"Nothing will break.\"", r: "❌ FAIL: Lies. Things always break.", w: false},
+                {t: "C: \"I charge hourly for fixes.\"", r: "⚠️ WEAK: Clients hate unpredictable costs.", w: false}
+            ]
+        },
+        {
+            q: "Can you do a free trial for 1 month?",
+            options: [
+                {t: "A: \"I can't build the whole site for free. But I can give you a demo login to my test system for 2 days so you can verify it.\"", r: "✅ WIN: Meets them halfway without working for free.", w: true},
+                {t: "B: \"Okay, but pay me next month.\"", r: "❌ FAIL: You are financing their business. Don't.", w: false},
+                {t: "C: \"No free trials.\"", r: "⚠️ BLUNT: Might lose the deal.", w: false}
+            ]
+        },
+        {
+            q: "Your competitor offered to do SEO also for free.",
+            options: [
+                {t: "A: \"Free SEO usually means automated spam tools that get you banned by Google. I do manual, safe Local SEO that actually ranks.\"", r: "✅ WIN: Educates on quality vs cheap.", w: true},
+                {t: "B: \"Okay I will do it too.\"", r: "❌ FAIL: Race to the bottom.", w: false},
+                {t: "C: \"He is lying.\"", r: "⚠️ UNPROFESSIONAL.", w: false}
+            ]
+        }
+    ];
+
+    function loadScenario() {
+        const index = document.getElementById('scenario-selector').value;
+        const data = scenarios[index];
+        const screen = document.getElementById('chat-screen');
+        const controls = document.getElementById('dojo-controls');
+        const feedback = document.getElementById('game-feedback');
+
+        feedback.style.display = 'none';
+        screen.innerHTML = `<div class="bubble bubble-client">${data.q}</div>`;
+        
+        let buttons = "";
+        data.options.forEach((opt, idx) => {
+            // Encode options safely
+            buttons += `<button class="choice-btn" onclick="checkAnswer(${index}, ${idx})">${opt.t}</button>`;
+        });
+        controls.innerHTML = buttons;
+    }
+
+    function checkAnswer(scenIdx, optIdx) {
+        const data = scenarios[scenIdx];
+        const option = data.options[optIdx];
+        const screen = document.getElementById('chat-screen');
+        const feedback = document.getElementById('game-feedback');
+        
+        screen.innerHTML += `<div class="bubble bubble-you">${option.t.split('"')[1]}</div>`; // Extract dialogue
+        screen.scrollTop = screen.scrollHeight;
+
+        feedback.style.display = 'block';
+        feedback.style.background = option.w ? '#d1fae5' : (option.r.includes('FAIL') ? '#fee2e2' : '#fef3c7');
+        feedback.innerHTML = option.r;
+        
+        if(option.w) {
+            markComplete('dojo');
+        }
+    }
+
+    // Init
+    calcROI();
+    updateProgressBar();
+    loadScenario(); // Load first scenario
+</script>
+
+</body>
+</html>

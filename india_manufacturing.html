@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Exporter's Edge | B2B Sales Playbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom Animations & Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* Sidebar Progress Bar */
+        .progress-container {
+            width: 4px;
+            background: #334155;
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+        }
+        .progress-bar {
+            width: 100%;
+            background: #fbbf24; /* Amber-400 */
+            height: 0%;
+            transition: height 0.3s ease;
+        }
+
+        /* Flip Card Styles */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+            height: 300px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .flip-card-front {
+            background-color: white;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+        }
+        .flip-card-back {
+            background-color: #1e3a8a; /* Blue-900 */
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        /* Accordion Animations */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: slideDown 0.3s ease-in-out;
+        }
+
+        @keyframes slideDown {
+            0% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dojo Feedback Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .feedback-pop {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #1e3a8a;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 2px rgba(0,0,0,0.5);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row h-screen overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-slate-900 text-white p-4 flex justify-between items-center z-50 relative">
+        <h1 class="font-bold text-lg"><i class="fas fa-ship text-amber-400 mr-2"></i> Exporter's Edge</h1>
+        <button id="mobile-menu-btn" class="text-white focus:outline-none">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="bg-slate-900 text-slate-300 w-full md:w-64 flex-shrink-0 md:h-full overflow-y-auto transform -translate-x-full md:translate-x-0 transition-transform duration-300 absolute md:relative z-40 h-[calc(100vh-60px)] top-[60px] md:top-0 border-r border-slate-700">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="p-6 hidden md:block">
+            <h1 class="text-xl font-bold text-white tracking-wide"><i class="fas fa-ship text-amber-400 mr-2"></i> Exporter's Edge</h1>
+            <p class="text-xs text-slate-400 mt-2">B2B Manufacturing Sales OS</p>
+        </div>
+
+        <nav class="mt-4">
+            <a href="#intro" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors active-nav">
+                <i class="fas fa-compass w-6 text-center"></i> The Mission
+            </a>
+            <a href="#mindset" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-brain w-6 text-center"></i> Mindset Shift
+            </a>
+            <a href="#growth" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-chart-line w-6 text-center"></i> Growth Roadmap
+            </a>
+            <a href="#roi" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-calculator w-6 text-center"></i> ROI Calculator
+            </a>
+            <a href="#ecosystem" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-project-diagram w-6 text-center"></i> The 3 Pillars
+            </a>
+            <a href="#techstack" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-layer-group w-6 text-center"></i> Tech Stack
+            </a>
+            <a href="#upsells" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-rocket w-6 text-center"></i> Growth Engines
+            </a>
+            <a href="#pricing" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-tag w-6 text-center"></i> Pricing Model
+            </a>
+            <a href="#scripts" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-comment-dots w-6 text-center"></i> Outreach Scripts
+            </a>
+            <a href="#dojo" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-user-ninja w-6 text-center"></i> Negotiation Dojo
+            </a>
+            <a href="#delivery" class="nav-link block py-3 px-6 hover:bg-slate-800 border-l-4 border-transparent hover:border-amber-400 transition-colors">
+                <i class="fas fa-check-circle w-6 text-center"></i> Delivery
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto relative scroll-smooth p-4 md:p-8" id="main-content">
+        
+        <!-- SECTION 1: INTRO -->
+        <section id="intro" class="max-w-4xl mx-auto mb-20 pt-4">
+            <div class="bg-white rounded-2xl shadow-sm p-8 border-l-8 border-blue-900">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">The "Indiamart Trap" Opportunity</h2>
+                <p class="text-lg text-slate-600 mb-6">
+                    Indian manufacturers (Textiles, Auto Parts, Machinery) are stuck. They pay Lakhs to Indiamart/TradeIndia but get treated like commodities. Foreign buyers Google them, see a terrible website, and assume they are a "Risky Trader" rather than a "Direct Factory."
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <h3 class="font-bold text-blue-900 mb-2"><i class="fas fa-times-circle text-red-500"></i> The Old Mindset</h3>
+                        <p class="text-sm text-slate-700">"I just need a cheap website. My business comes from Indiamart or trade fairs."</p>
+                    </div>
+                    <div class="bg-amber-50 p-6 rounded-xl border border-amber-100">
+                        <h3 class="font-bold text-amber-800 mb-2"><i class="fas fa-check-circle text-green-600"></i> The Partner Mindset</h3>
+                        <p class="text-sm text-slate-700">"Your website is your 24/7 Digital Salesman at the Global Expo. It needs to scream Trust, Capacity, and Quality."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: MINDSET SHIFT -->
+        <section id="mindset" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">The "Lala to Leader" Mindset Shift</h2>
+            <div class="bg-white rounded-2xl shadow-lg p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <i class="fas fa-brain text-9xl text-slate-800"></i>
+                </div>
+                
+                <p class="text-slate-600 mb-8 text-lg">Use this table to diagnose where your client currently sits and show them the gap.</p>
+
+                <div class="grid md:grid-cols-2 gap-0 border-2 border-slate-200 rounded-xl overflow-hidden">
+                    <!-- Old Mindset -->
+                    <div class="bg-slate-50 p-6 border-b md:border-b-0 md:border-r border-slate-200">
+                        <h3 class="font-bold text-slate-500 uppercase tracking-wider mb-4"><i class="fas fa-history mr-2"></i> The Traditional Way</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-400 mt-1 mr-3"></i>
+                                <span class="text-sm text-slate-600">"My business runs on WhatsApp and Phone calls."</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-400 mt-1 mr-3"></i>
+                                <span class="text-sm text-slate-600">"Website is just a visiting card. Cheapest is best."</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-400 mt-1 mr-3"></i>
+                                <span class="text-sm text-slate-600">"I wait for buyers to find me on Indiamart."</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-times text-red-400 mt-1 mr-3"></i>
+                                <span class="text-sm text-slate-600">"Staff handles emails manually."</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- New Mindset -->
+                    <div class="bg-blue-900 p-6 text-white relative">
+                        <div class="absolute top-0 right-0 bg-amber-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-bl">FUTURE STATE</div>
+                        <h3 class="font-bold text-amber-400 uppercase tracking-wider mb-4"><i class="fas fa-rocket mr-2"></i> The Modern Exporter</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                                <span class="text-sm text-blue-100">"My System runs 24/7. Automation handles the first touch."</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                                <span class="text-sm text-blue-100">"Website is a Digital Factory Tour. It builds Trust before I speak."</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                                <span class="text-sm text-blue-100">"I own my data. Google & LinkedIn bring direct leads."</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                                <span class="text-sm text-blue-100">"CRM tracks every dollar. No lead is forgotten."</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-8 bg-amber-50 border-l-4 border-amber-400 p-4 rounded text-sm text-amber-900">
+                    <strong>Sales Script Hook:</strong> "Sir, right now you are operating in the 'Traditional' column. But your competitors in China and Vietnam are already in the 'Modern' column. That is why they are winning the big contracts even if your quality is better."
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: GROWTH ROADMAP -->
+        <section id="growth" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">How We Generate Revenue (The Blueprint)</h2>
+            <div class="space-y-6">
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-blue-100 md:w-32 flex items-center justify-center p-6">
+                        <i class="fas fa-eye text-4xl text-blue-600"></i>
+                    </div>
+                    <div class="p-6 flex-1">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">1. Attract (International Visibility)</h3>
+                        <p class="text-sm text-slate-600 mb-2">We don't just build pages; we build <strong>Search Assets</strong>.</p>
+                        <ul class="text-xs text-slate-500 space-y-1">
+                            <li>• Technical SEO for keywords like "OEM Auto Parts Manufacturer India"</li>
+                            <li>• Fast-loading pages (Core Web Vitals) for US/EU mobile networks</li>
+                            <li>• LinkedIn Company page optimization to target procurement managers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-amber-100 md:w-32 flex items-center justify-center p-6">
+                        <i class="fas fa-handshake text-4xl text-amber-600"></i>
+                    </div>
+                    <div class="p-6 flex-1">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">2. Engage (The Trust Bridge)</h3>
+                        <p class="text-sm text-slate-600 mb-2">Foreign buyers are scared of scams. We kill that fear instantly.</p>
+                        <ul class="text-xs text-slate-500 space-y-1">
+                            <li>• "Digital Factory Tour" (Photo/Video gallery of machinery)</li>
+                            <li>• Prominent display of ISO, CE, and FDA certificates</li>
+                            <li>• "Meet the Team" sections to show real humans, not just stock photos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex flex-col md:flex-row bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-green-100 md:w-32 flex items-center justify-center p-6">
+                        <i class="fas fa-funnel-dollar text-4xl text-green-600"></i>
+                    </div>
+                    <div class="p-6 flex-1">
+                        <h3 class="text-lg font-bold text-slate-800 mb-2">3. Convert (Frictionless Inquiry)</h3>
+                        <p class="text-sm text-slate-600 mb-2">We turn visitors into high-quality leads.</p>
+                        <ul class="text-xs text-slate-500 space-y-1">
+                            <li>• One-click WhatsApp API integration for instant chat</li>
+                            <li>• Smart Forms asking MOQ and Port of Discharge (Filters junk)</li>
+                            <li>• "Request Quote" buttons on every single product page</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ROI CALCULATOR -->
+        <section id="roi" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+                <span class="bg-amber-400 w-8 h-8 rounded flex items-center justify-center text-white mr-3 text-sm">₹</span> 
+                Opportunity Cost Calculator
+            </h2>
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Inputs -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Monthly Indiamart Spend (₹)</label>
+                            <input type="range" id="imSpend" min="5000" max="100000" step="1000" value="25000" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                <span>₹5k</span>
+                                <span id="imSpendVal" class="font-bold text-blue-900">₹25,000</span>
+                                <span>₹1L</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Avg. Export Deal Value (USD)</label>
+                            <input type="range" id="dealValue" min="1000" max="50000" step="1000" value="5000" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                <span>$1k</span>
+                                <span id="dealValueVal" class="font-bold text-blue-900">$5,000</span>
+                                <span>$50k</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Foreign Leads Lost due to "Bad Trust" (%)</label>
+                            <input type="range" id="leadsLost" min="10" max="90" step="5" value="40" class="w-full">
+                            <div class="flex justify-between text-xs text-slate-500 mt-1">
+                                <span>10%</span>
+                                <span id="leadsLostVal" class="font-bold text-blue-900">40%</span>
+                                <span>90%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div class="bg-slate-900 text-white rounded-xl p-6 flex flex-col justify-center items-center text-center">
+                        <div class="mb-4 text-slate-400 text-sm uppercase tracking-wider">Estimated Annual Loss</div>
+                        <div class="text-4xl font-bold text-red-400 mb-2" id="annualLoss">₹0</div>
+                        <p class="text-xs text-slate-400">
+                            *Based on converting just 1 lost lead per month.<br>
+                            <span class="text-amber-400 font-bold mt-2 block">Sales Tip: "Sir, your website isn't costing you money, your lack of one is costing you this much."</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ECOSYSTEM -->
+        <section id="ecosystem" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">The "Global Exporter" Ecosystem</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow border-t-4 border-blue-600 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mb-4 text-xl">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">1. Digital Factory</h3>
+                    <p class="text-sm text-slate-600">Not just "Home/About". A visual tour of the machinery, certificates (ISO/CE), and production capacity.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow border-t-4 border-amber-500 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 mb-4 text-xl">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">2. E-Catalog</h3>
+                    <p class="text-sm text-slate-600">Product listings WITHOUT prices. Force them to inquire. SEO optimized for keywords like "Cotton Yarn Manufacturer India".</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow border-t-4 border-green-500 hover:shadow-lg transition-shadow">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 mb-4 text-xl">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">3. Inquiry Filter</h3>
+                    <p class="text-sm text-slate-600">Automated forms that ask: MOQ? Port of Discharge? Payment Terms? Filters out time-wasters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: TECH STACK (FLIP CARDS) -->
+        <section id="techstack" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">The Shift: Old vs. New Way</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Flip Card 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-file-pdf text-4xl text-slate-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">The "PDF" Catalog</h3>
+                            <p class="text-slate-500 text-sm">Static, hard to update, impossible to search on Google. Buyers hate downloading 50MB files.</p>
+                            <span class="mt-4 text-blue-600 text-xs font-bold uppercase tracking-wide">Click to Flip <i class="fas fa-sync"></i></span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fas fa-database text-4xl text-amber-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Dynamic Web Catalog</h3>
+                            <p class="text-blue-200 text-sm">Searchable, mobile-ready, SEO-indexed. Update products in seconds from your phone.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flip Card 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-envelope-open-text text-4xl text-slate-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Manual Gmail Replies</h3>
+                            <p class="text-slate-500 text-sm">Copy-pasting prices. Forgetting follow-ups. Losing leads in the "Spam" folder.</p>
+                            <span class="mt-4 text-blue-600 text-xs font-bold uppercase tracking-wide">Click to Flip <i class="fas fa-sync"></i></span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fas fa-robot text-4xl text-amber-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Automated Lead System</h3>
+                            <p class="text-blue-200 text-sm">Instant "We received your inquiry" WhatsApp msg. Auto-follow up sequences. CRM integration.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5: GROWTH ENGINES -->
+        <section id="upsells" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">High-Value Upsells</h2>
+            <div class="space-y-4">
+                <div class="flex items-center p-4 bg-white rounded-lg border-l-4 border-green-500 shadow-sm">
+                    <div class="flex-shrink-0 mr-4">
+                        <div class="h-10 w-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold">WhatsApp API Integration</h4>
+                        <p class="text-sm text-slate-600">Direct "Chat with Factory" button. Increases conversions by 3x compared to email forms.</p>
+                    </div>
+                    <div class="font-bold text-slate-800">₹15,000 + AMC</div>
+                </div>
+
+                <div class="flex items-center p-4 bg-white rounded-lg border-l-4 border-blue-500 shadow-sm">
+                    <div class="flex-shrink-0 mr-4">
+                        <div class="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold">LinkedIn Company Page Optimization</h4>
+                        <p class="text-sm text-slate-600">Setup professional page to target Import Managers in USA/EU/Australia.</p>
+                    </div>
+                    <div class="font-bold text-slate-800">₹10,000 One-time</div>
+                </div>
+
+                <div class="flex items-center p-4 bg-white rounded-lg border-l-4 border-purple-500 shadow-sm">
+                    <div class="flex-shrink-0 mr-4">
+                        <div class="h-10 w-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600">
+                            <i class="fas fa-camera text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="flex-1">
+                        <h4 class="text-lg font-bold">Factory Virtual Photography</h4>
+                        <p class="text-sm text-slate-600">We send a photographer to capture the facility. Builds massive trust.</p>
+                    </div>
+                    <div class="font-bold text-slate-800">₹25,000 One-time</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: PRICING -->
+        <section id="pricing" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Pricing Strategy</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Standard -->
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                    <div class="p-8">
+                        <h3 class="text-slate-500 text-sm font-semibold tracking-wide uppercase">Domestic Starter</h3>
+                        <div class="mt-4 flex items-baseline">
+                            <span class="text-4xl font-extrabold tracking-tight text-slate-900">₹45,000</span>
+                            <span class="ml-1 text-xl font-semibold text-slate-500">/one-time</span>
+                        </div>
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex text-slate-600"><i class="fas fa-check text-green-500 mr-2 mt-1"></i> 5 Page Corporate Site</li>
+                            <li class="flex text-slate-600"><i class="fas fa-check text-green-500 mr-2 mt-1"></i> Up to 20 Products</li>
+                            <li class="flex text-slate-600"><i class="fas fa-check text-green-500 mr-2 mt-1"></i> Basic Inquiry Form</li>
+                            <li class="flex text-slate-600"><i class="fas fa-check text-green-500 mr-2 mt-1"></i> Mobile Responsive</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-6 border-t border-slate-200">
+                        <div class="text-center font-bold text-slate-600">AMC: ₹8,000 / year</div>
+                    </div>
+                </div>
+
+                <!-- Premium -->
+                <div class="bg-slate-900 rounded-2xl shadow-xl border-2 border-amber-400 overflow-hidden relative">
+                    <div class="absolute top-0 right-0 bg-amber-400 text-xs font-bold px-3 py-1 uppercase text-slate-900">Best Value</div>
+                    <div class="p-8">
+                        <h3 class="text-amber-400 text-sm font-semibold tracking-wide uppercase">Global Exporter</h3>
+                        <div class="mt-4 flex items-baseline">
+                            <span class="text-4xl font-extrabold tracking-tight text-white">₹85,000</span>
+                            <span class="ml-1 text-xl font-semibold text-slate-400">/one-time</span>
+                        </div>
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex text-slate-300"><i class="fas fa-check text-amber-400 mr-2 mt-1"></i> Unlimited Product Categories</li>
+                            <li class="flex text-slate-300"><i class="fas fa-check text-amber-400 mr-2 mt-1"></i> Advanced Inquiry Filtering</li>
+                            <li class="flex text-slate-300"><i class="fas fa-check text-amber-400 mr-2 mt-1"></i> WhatsApp Integration</li>
+                            <li class="flex text-slate-300"><i class="fas fa-check text-amber-400 mr-2 mt-1"></i> PDF Catalog Generator</li>
+                            <li class="flex text-slate-300"><i class="fas fa-check text-amber-400 mr-2 mt-1"></i> Google Analytics Setup</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800 p-6 border-t border-slate-700">
+                        <div class="text-center font-bold text-amber-400">AMC: ₹15,000 / year</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-6 bg-yellow-50 p-4 rounded-lg text-sm text-yellow-800 border border-yellow-200">
+                <strong>Why this pricing?</strong> Indian manufacturers are used to paying Lakhs for machinery. Don't sell "web pages" (commodity). Sell "Digital Infrastructure" (asset). The AMC ensures you have recurring revenue to handle domain/hosting/updates.
+            </div>
+        </section>
+
+        <!-- SECTION 7: OUTREACH SCRIPTS -->
+        <section id="scripts" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Outreach Scripts</h2>
+            
+            <div class="space-y-4">
+                <!-- Script 1: Full Cold Call -->
+                <details class="group bg-white rounded-lg shadow-sm border border-slate-200">
+                    <summary class="flex justify-between items-center cursor-pointer p-4 font-bold text-slate-700 hover:bg-slate-50">
+                        <span><i class="fas fa-phone-alt text-blue-500 mr-2"></i> Comprehensive Cold Call (The "Audit" Approach)</span>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="p-6 border-t border-slate-100 bg-slate-50 text-slate-600 text-sm leading-relaxed space-y-4">
+                        <div>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">INTRO</span>
+                            <p class="mt-1">"Hi, am I speaking to the Director? This is [Name]. I'm calling because we just finished a digital audit of 50 Exporters in [City/Zone], and I noticed a critical gap in your international visibility compared to your competitors."</p>
+                        </div>
+                        <div>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">THE HOOK</span>
+                            <p class="mt-1">"Sir, you have great products listed on Indiamart. But when a US buyer Googles your company name to check credibility, your personal website is either not opening or looks like it was made 10 years ago. In the export business, <strong>'Appearance is Trust'</strong>."</p>
+                        </div>
+                        <div>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">THE VALUE</span>
+                            <p class="mt-1">"We specialize in building 'Digital Factories' for manufacturers. Not just a website, but a tool that showcases your ISO certs, your machinery, and your catalog in a way that makes a German buyer feel safe sending you an advance payment."</p>
+                        </div>
+                        <div>
+                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded">THE CLOSE</span>
+                            <p class="mt-1">"I'm not asking you to buy anything right now. I just want 10 minutes to show you the audit report of your current online presence vs. what it *should* look like. Would Tuesday 11 AM work, or does afternoon suit you better?"</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- NEW: The Full Battle Script -->
+                <details class="group bg-white rounded-lg shadow-sm border border-slate-200">
+                    <summary class="flex justify-between items-center cursor-pointer p-4 font-bold text-slate-700 hover:bg-slate-50">
+                        <span><i class="fas fa-users text-red-500 mr-2"></i> The Full Battle: Handling Every Objection (Live Transcript)</span>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="p-6 border-t border-slate-100 bg-slate-50 text-slate-600 text-sm leading-relaxed space-y-6">
+                        <div class="p-3 bg-yellow-50 border border-yellow-200 rounded text-xs text-yellow-800 mb-4">
+                            <strong>Goal:</strong> Get the Zoom meeting. Do not sell the website on the phone. Sell the <em>Audit/Meeting</em>.
+                        </div>
+
+                        <!-- Phase 1 -->
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Phase 1: The Interrupt</p>
+                            <p class="mb-2"><strong class="text-blue-700">You:</strong> "Hi [Name] Sir/Ma'am, this is [Your Name]. I was researching the top [Product] exporters in [City] and your factory kept coming up on TradeIndia. Do you have a quick minute?"</p>
+                            <p><strong class="text-red-700">Prospect:</strong> "We are busy. Not interested in SEO/Website."</p>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Phase 2: The Pattern Interrupt</p>
+                            <p class="mb-2"><strong class="text-blue-700">You:</strong> "I figured you'd say that, Sir. I'm not calling to sell you SEO. I’m calling because I found a technical 'Trust Gap' between your Indiamart profile and your actual digital presence. Essentially, when foreign buyers Google you, they think you are a 'Trader', not a 'Manufacturer'. That is costing you direct dollar margins."</p>
+                            <p><strong class="text-red-700">Prospect:</strong> "What do you mean? We have a website."</p>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Phase 3: The Specific Pain</p>
+                            <p class="mb-2"><strong class="text-blue-700">You:</strong> "I saw it, Sir. But it doesn't load on US mobile networks fast enough, and your ISO certificates are hidden in a PDF. Buyers today want a 'Digital Factory Tour' before they email you. Right now, your competitors in Vietnam are showing video tours, and you are showing static text. That’s why you get price shoppers, not value buyers."</p>
+                            <p><strong class="text-red-700">Prospect:</strong> "Okay, send me an email with your proposal." (The Brush Off)</p>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Phase 4: The 'No Proposal' Pivot</p>
+                            <p class="mb-2"><strong class="text-blue-700">You:</strong> "Sir, I can send an email, but a generic PDF won't help you. I’ve actually recorded a 2-minute video comparison showing your website side-by-side with a top Chinese competitor. It shows exactly what they are doing to get the bulk orders. Don't you want to see exactly what you are up against?"</p>
+                            <p><strong class="text-red-700">Prospect:</strong> "Okay... but how much does this cost?"</p>
+                        </div>
+
+                        <!-- Phase 5 -->
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Phase 5: Price Anchoring</p>
+                            <p class="mb-2"><strong class="text-blue-700">You:</strong> "It costs less than one month of your Indiamart Gold subscription. But it's a one-time asset that stays with you forever. I'm not asking for money right now. I just want 10 minutes to show you that competitor comparison video on Zoom. If you don't like it, you can hang up. Fair enough?"</p>
+                            <p><strong class="text-red-700">Prospect:</strong> "Call me next week."</p>
+                        </div>
+
+                         <!-- Phase 6 -->
+                         <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Phase 6: Urgency & Close</p>
+                            <p class="mb-2"><strong class="text-blue-700">You:</strong> "Sir, the main sourcing season for Europe starts next month. If we wait a week, we lose development time. Let's just do 10 mins tomorrow at 11 AM? I'll send the Zoom link on WhatsApp right now."</p>
+                            <p><strong class="text-green-700">Prospect:</strong> "Okay, send it on WhatsApp."</p>
+                            <p class="mt-2"><strong class="text-blue-700">You:</strong> "Done Sir. Sending now. See you tomorrow."</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Script 2: Short Indian Client (Direct) -->
+                <details class="group bg-white rounded-lg shadow-sm border border-slate-200">
+                    <summary class="flex justify-between items-center cursor-pointer p-4 font-bold text-slate-700 hover:bg-slate-50">
+                        <span><i class="fab fa-whatsapp text-green-500 mr-2"></i> Short Script (Indian Client / Hinglish Flavor)</span>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="p-6 border-t border-slate-100 bg-slate-50 text-slate-600 text-sm leading-relaxed space-y-4">
+                        <p><strong>Use this for WhatsApp or Quick Calls:</strong></p>
+                        <div class="bg-green-50 p-4 rounded border border-green-200">
+                            <p class="mb-2">"Namaste [Name] Sir/Ma'am. 🙏"</p>
+                            <p class="mb-2">"I was checking top [Product] manufacturers in [City] and saw your name. Your factory capacity is great, but your website is actually hurting your brand image in front of foreign buyers."</p>
+                            <p class="mb-2">"Sir, nowadays International buyers check Google before Indiamart. If they see a 'Not Secure' website, they assume the supplier is risky."</p>
+                            <p class="mb-2">"We help manufacturers like you build a 'Digital Catalog' that acts like a 24/7 salesman. Can I send you a sample link of our work?"</p>
+                            <p class="font-bold text-green-800">-- [Your Name], [Company]</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Script 3: Gatekeeper -->
+                <details class="group bg-white rounded-lg shadow-sm border border-slate-200">
+                    <summary class="flex justify-between items-center cursor-pointer p-4 font-bold text-slate-700 hover:bg-slate-50">
+                        <span><i class="fas fa-shield-alt text-purple-500 mr-2"></i> Gatekeeper Bypass</span>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="p-4 border-t border-slate-100 bg-slate-50 text-slate-600 text-sm leading-relaxed">
+                        <strong>Receptionist:</strong> "What is this regarding?"<br><br>
+                        <strong>You:</strong> "It's regarding the digital inquiry system for your export division. We found a technical error that might be blocking foreign leads. I need to speak to [Director Name] or whoever handles export sales to fix it."
+                    </div>
+                </details>
+
+                <!-- NEW: Follow-Up & Reminders -->
+                <details class="group bg-white rounded-lg shadow-sm border border-slate-200">
+                    <summary class="flex justify-between items-center cursor-pointer p-4 font-bold text-slate-700 hover:bg-slate-50">
+                        <span><i class="fas fa-history text-orange-500 mr-2"></i> The Chase: Follow-Ups & Meeting Reminders</span>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="p-6 border-t border-slate-100 bg-slate-50 text-slate-600 text-sm leading-relaxed space-y-6">
+                        
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Meeting Reminder (Send 2 hours before)</p>
+                            <div class="bg-white p-3 border border-slate-200 rounded">
+                                "Hi [Name] Sir, looking forward to our call at 11 AM today to discuss your digital export strategy. Here is the Zoom link again: [Link]. See you soon!"
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Day 3 Follow-Up (WhatsApp - The "Did you see?" Loop)</p>
+                            <div class="bg-white p-3 border border-slate-200 rounded">
+                                "Hi [Name], I sent over that comparison video on Tuesday. Did you get a chance to see how the competitor is showcasing their ISO certs? Let me know if you want me to resend."
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Day 7 Value Add (The "News" Hook)</p>
+                            <div class="bg-white p-3 border border-slate-200 rounded">
+                                "Sir, I just saw that [Competitor/Industry Leader] launched a new digital catalog. It’s very similar to what we discussed. They are clearly gearing up for the EU sourcing season. Are you still open to fixing your digital presence before the season peaks?"
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-slate-400 uppercase tracking-wide mb-1">Day 15 Break-Up (The "Permission to Close")</p>
+                            <div class="bg-white p-3 border border-slate-200 rounded">
+                                "Hi [Name], I haven't heard back, so I assume this isn't a priority right now. I'm going to close your file for this month so I don't bother you unnecessarily. If you ever decide to upgrade from Indiamart leads to Direct leads, you have my number. Best of luck!"
+                            </div>
+                        </div>
+
+                    </div>
+                </details>
+
+                <!-- NEW: The Ultimate Zoom Meeting Script -->
+                <details class="group bg-white rounded-lg shadow-sm border border-slate-200">
+                    <summary class="flex justify-between items-center cursor-pointer p-4 font-bold text-slate-700 hover:bg-slate-50">
+                        <span><i class="fas fa-video text-blue-600 mr-2"></i> The Ultimate Zoom Meeting Script (Concept to Close)</span>
+                        <i class="fas fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <div class="p-6 border-t border-slate-100 bg-slate-50 text-slate-600 text-sm leading-relaxed space-y-8">
+                        
+                        <!-- Stage 1: Intro -->
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded mr-2">STAGE 1</span>
+                                <h4 class="font-bold text-slate-800">The "Doctor" Intro (Building Authority)</h4>
+                            </div>
+                            <p class="mb-2 italic text-slate-500">Don't start selling yet. Set the agenda.</p>
+                            <p class="bg-white p-4 border-l-4 border-blue-500 rounded shadow-sm">
+                                "Thanks for joining, Sir. As I mentioned, we help manufacturers stop relying 100% on Indiamart and start owning their own customer data. <br><br>
+                                To see if we can actually help you, I need to ask a few questions about your current export setup. If I think we can't help, I'll tell you upfront. Does that sound fair?"
+                            </p>
+                        </div>
+
+                        <!-- Stage 2: Discovery -->
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded mr-2">STAGE 2</span>
+                                <h4 class="font-bold text-slate-800">Discovery (Digging the Pain)</h4>
+                            </div>
+                            <p class="mb-2 italic text-slate-500">Ask these exact questions. Write down the answers.</p>
+                            <ul class="list-disc pl-5 space-y-2 bg-white p-4 border border-slate-200 rounded">
+                                <li>"Right now, what percentage of your leads come from Indiamart vs. your own website?" <span class="text-xs text-red-500">(Goal: Get them to admit dependency)</span></li>
+                                <li>"When a foreign buyer asks for your catalog, do you send a PDF or a website link?" <span class="text-xs text-red-500">(Goal: Highlight the 'PDF friction')</span></li>
+                                <li>"How many leads do you lose because they say 'your price is too high'?" <span class="text-xs text-red-500">(Goal: Link price resistance to low brand trust)</span></li>
+                                <li>"If a US buyer Googles your company name right now, are you proud of what they see?"</li>
+                            </ul>
+                        </div>
+
+                        <!-- Stage 3: The Mirror -->
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded mr-2">STAGE 3</span>
+                                <h4 class="font-bold text-slate-800">The Mirror (Reflecting the Problem)</h4>
+                            </div>
+                            <p class="bg-white p-4 border-l-4 border-amber-500 rounded shadow-sm">
+                                "Okay, so let me summarize. You have excellent production capacity, but 90% of your leads come from Indiamart where you fight on price. And when you do get a direct lead, you're sending them a heavy PDF that's hard to read on mobile. Basically, your 'Digital Factory' looks closed, even though your real factory is open. Correct?"
+                            </p>
+                        </div>
+
+                        <!-- Stage 4: The Solution/Demo -->
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded mr-2">STAGE 4</span>
+                                <h4 class="font-bold text-slate-800">The Demo (Showing Business Growth)</h4>
+                            </div>
+                            <p class="mb-2 italic text-slate-500">Share your screen. Show a "Model Site".</p>
+                            <div class="space-y-3 bg-white p-4 border border-slate-200 rounded">
+                                <p><strong>1. Trust First:</strong> "Look at this client site. The first thing a buyer sees is not 'Product', but 'Capacity'. We put the ISO certs and a factory video right here on the banner. This instantly tells the buyer: 'Safe to Trade'."</p>
+                                <p><strong>2. The E-Catalog:</strong> "Notice there are no prices? We built this 'Add to Quote' system. It works like Amazon, but instead of Checkout, it sends YOU a WhatsApp inquiry. This captures the lead instantly."</p>
+                                <p><strong>3. Mobile Speed:</strong> "I'm going to load this on my phone. See? 1.5 seconds. Your current site takes 8 seconds. Google punishes slow sites. We fix that so you get free organic traffic."</p>
+                            </div>
+                        </div>
+
+                        <!-- Stage 5: The Business Case -->
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded mr-2">STAGE 5</span>
+                                <h4 class="font-bold text-slate-800">The Revenue Logic</h4>
+                            </div>
+                            <p class="bg-white p-4 border-l-4 border-green-500 rounded shadow-sm">
+                                "Sir, this isn't an expense. Think about it. If this system captures just ONE extra container order from Europe because the buyer trusted your website, that deal is worth $50,000. Our entire setup fee is a fraction of that. You are currently losing those deals because your digital door is closed."
+                            </p>
+                        </div>
+
+                        <!-- Stage 6: The Close -->
+                        <div>
+                            <div class="flex items-center mb-2">
+                                <span class="bg-slate-800 text-white text-xs font-bold px-2 py-1 rounded mr-2">STAGE 6</span>
+                                <h4 class="font-bold text-slate-800">The Close</h4>
+                            </div>
+                            <p class="bg-white p-4 border-l-4 border-slate-800 rounded shadow-sm">
+                                "We have two ways to start. <br>
+                                Option A is the Basic setup, which is good for domestic.<br>
+                                Option B is the 'Global Exporter' pack which includes the WhatsApp integration and the Catalog system we just saw.<br><br>
+                                Given your goal to target the US market, I strongly recommend Option B. Shall we initiate the paperwork for that today so we can go live before next month?"
+                            </p>
+                        </div>
+
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- SECTION 8: NEGOTIATION DOJO -->
+        <section id="dojo" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+                <i class="fas fa-user-ninja text-amber-500 mr-3"></i> Negotiation Dojo 2.0
+                <span class="ml-auto text-sm font-normal bg-slate-200 px-3 py-1 rounded-full" id="score-display">Score: 0/100</span>
+            </h2>
+            
+            <div id="dojo-container" class="bg-white rounded-2xl shadow-xl overflow-hidden min-h-[400px] flex flex-col">
+                <!-- Content injected via JS -->
+                <div id="game-content" class="p-8 flex-1 flex flex-col justify-center">
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Ready to test your skills?</h3>
+                        <p class="text-slate-600 mb-6">You will face 10 common objections from Indian Factory Owners. Choose the best response.</p>
+                        <button onclick="startGame()" class="bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition transform hover:scale-105">Start Simulation</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: DELIVERY -->
+        <section id="delivery" class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Delivery & Retention</h2>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                <h3 class="font-bold text-lg mb-4">Onboarding Checklist</h3>
+                <ul class="space-y-3">
+                    <li class="flex items-center"><input type="checkbox" class="mr-3 h-5 w-5 text-blue-600" checked readonly> <span class="text-slate-700">Collect High-Res Logo & ISO Certificates</span></li>
+                    <li class="flex items-center"><input type="checkbox" class="mr-3 h-5 w-5 text-blue-600" checked readonly> <span class="text-slate-700">Excel Sheet of Top 50 Products (SKUs)</span></li>
+                    <li class="flex items-center"><input type="checkbox" class="mr-3 h-5 w-5 text-blue-600" checked readonly> <span class="text-slate-700">Set up "export@domain.com" email alias</span></li>
+                    <li class="flex items-center"><input type="checkbox" class="mr-3 h-5 w-5 text-blue-600" checked readonly> <span class="text-slate-700">Configure Google Analytics & Search Console</span></li>
+                </ul>
+                <div class="mt-6 pt-6 border-t border-slate-200">
+                    <h3 class="font-bold text-lg mb-2 text-blue-900">The QBR Strategy (Retention)</h3>
+                    <p class="text-sm text-slate-600">Every 3 months, send a <strong>Quarterly Business Review</strong> PDF. Show them: "Your website appeared in 500 searches for 'Cotton Yarn'. You got 12 inquiries. Indiamart gave you 50 leads but 48 were junk. We gave you 12 high-quality leads." This secures the AMC renewal.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-slate-400 text-sm pb-10">
+            &copy; 2026 Sales Playbook OS. Built for Results.
+        </footer>
+
+    </main>
+
+    <script>
+        // --- MOBILE MENU LOGIC ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+            // Close menu when clicking main content on mobile
+            if (!sidebar.classList.contains('-translate-x-full')) {
+                mainContent.addEventListener('click', closeMenuOutside);
+            }
+        });
+
+        function closeMenuOutside() {
+            sidebar.classList.add('-translate-x-full');
+            mainContent.removeEventListener('click', closeMenuOutside);
+        }
+
+        // --- SCROLL SPY & PROGRESS BAR ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const progressBar = document.getElementById('progressBar');
+
+        mainContent.addEventListener('scroll', () => {
+            let current = '';
+            const scrollHeight = mainContent.scrollHeight - mainContent.clientHeight;
+            const scrollTop = mainContent.scrollTop;
+            
+            // Progress Bar Width
+            const scrolled = (scrollTop / scrollHeight) * 100;
+            progressBar.style.height = scrolled + "%";
+
+            // Active Link Logic
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // Offset for fixed headers/padding
+                if (scrollTop >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav', 'bg-slate-800', 'border-amber-400');
+                link.classList.add('border-transparent');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active-nav', 'bg-slate-800', 'border-amber-400');
+                    link.classList.remove('border-transparent');
+                }
+            });
+        });
+
+        // --- ROI CALCULATOR LOGIC ---
+        const inputs = ['imSpend', 'dealValue', 'leadsLost'];
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', calculateROI);
+        });
+
+        function calculateROI() {
+            const imSpend = parseInt(document.getElementById('imSpend').value);
+            const dealValueUSD = parseInt(document.getElementById('dealValue').value);
+            const leadsLostPct = parseInt(document.getElementById('leadsLost').value);
+            
+            // Update labels
+            document.getElementById('imSpendVal').innerText = "₹" + imSpend.toLocaleString();
+            document.getElementById('dealValueVal').innerText = "$" + dealValueUSD.toLocaleString();
+            document.getElementById('leadsLostVal').innerText = leadsLostPct + "%";
+
+            // Calculation Logic:
+            // 1. Annual Indiamart Cost
+            const annualSpend = imSpend * 12;
+            
+            // 2. Value of Lost Leads
+            // Assume 1 lead converts per month usually. If 40% are lost due to bad trust...
+            // Exchange rate approx 84 INR
+            const dealValueINR = dealValueUSD * 84;
+            const potentialDealsLostPerYear = (leadsLostPct / 100) * 12; // e.g., 0.4 * 12 = 4.8 deals lost
+            const revenueLost = potentialDealsLostPerYear * dealValueINR;
+
+            const totalLoss = revenueLost;
+
+            document.getElementById('annualLoss').innerText = "₹" + Math.round(totalLoss).toLocaleString();
+        }
+
+        // Initialize Calc
+        calculateROI();
+
+
+        // --- NEGOTIATION DOJO LOGIC ---
+        const scenarios = [
+            {
+                q: "Owner says: 'Why should I pay ₹85k? My nephew can make a website for ₹5,000.'",
+                options: [
+                    { text: "Your nephew won't answer the phone when the site crashes at 2 AM.", score: 5, feedback: "A bit aggressive, but true." },
+                    { text: "This isn't just a website. It's a digital catalog linked to your CRM. Can your nephew code export automation?", score: 10, feedback: "Perfect. Shifts focus from 'Design' to 'Business Utility'." },
+                    { text: "Okay, we can offer a discount.", score: 0, feedback: "Fail. Never discount value immediately." }
+                ]
+            },
+            {
+                q: "Owner says: 'I get all my leads from Indiamart. I don't need Google.'",
+                options: [
+                    { text: "Indiamart leads are shared with 10 competitors. Don't you want exclusive leads?", score: 10, feedback: "Bullseye. Hits the pain of price wars." },
+                    { text: "Google is bigger than Indiamart.", score: 2, feedback: "Too generic." },
+                    { text: "But Indiamart is expensive.", score: 5, feedback: "True, but he thinks it works. Challenge the QUALITY, not the cost." }
+                ]
+            },
+            {
+                q: "Owner says: 'I don't want to show my prices online. Competitors will copy.'",
+                options: [
+                    { text: "We have to show prices for SEO.", score: 0, feedback: "False. B2B shouldn't show prices publically usually." },
+                    { text: "Exactly! That's why we build a 'Request Quote' system. No prices visible, but buyers must contact you.", score: 10, feedback: "Addresses fear and offers the solution." },
+                    { text: "Don't worry about competitors.", score: 2, feedback: "Dismissive." }
+                ]
+            },
+            {
+                q: "Owner says: 'Call me after Diwali.' (Stalling)",
+                options: [
+                    { text: "Okay sir, Happy Diwali!", score: 0, feedback: "You lost the lead." },
+                    { text: "Sir, if we start now, your catalog is live for the New Year buying season in Europe. If we wait, you miss Q1 orders.", score: 10, feedback: "Creates urgency tied to THEIR business cycle." },
+                    { text: "I'll email you next week.", score: 5, feedback: "Standard, but weak." }
+                ]
+            },
+            {
+                q: "Owner says: 'We are a small factory. We don't need high-tech stuff.'",
+                options: [
+                    { text: "Small factories need trust MORE than big ones. Big ones have brand names. You need a website to look big.", score: 10, feedback: "Excellent reframing." },
+                    { text: "You need to grow though, right?", score: 5, feedback: "A bit patronizing." },
+                    { text: "It's not high tech, it's simple.", score: 5, feedback: "Okay, but misses the trust angle." }
+                ]
+            },
+            {
+                q: "Owner says: 'Will you guarantee sales?'",
+                options: [
+                    { text: "Yes, 100%.", score: 0, feedback: "Lie. Never promise what you can't control." },
+                    { text: "I guarantee your brand will look trustworthy. Sales depend on your price and product. I bring the horse to water, you make it drink.", score: 10, feedback: "Honest and professional." },
+                    { text: "We guarantee traffic.", score: 5, feedback: "Risky if you aren't doing paid ads." }
+                ]
+            },
+            {
+                q: "Owner says: '₹8,000 AMC is too high for maintenance.'",
+                options: [
+                    { text: "It's less than ₹700 a month. That's the cost of one tea round for your staff.", score: 10, feedback: "Great context comparison." },
+                    { text: "Server costs are high.", score: 5, feedback: "Boring technical excuse." },
+                    { text: "We can waive it for the first year.", score: 0, feedback: "Profit leakage." }
+                ]
+            },
+            {
+                q: "Owner says: 'I need to ask my partner.'",
+                options: [
+                    { text: "Okay, when can I call back?", score: 5, feedback: "Standard." },
+                    { text: "Does your partner handle sales or production? If production, he might not see the value. Let's get him on a 5-min Zoom.", score: 10, feedback: "Isolates the decision maker." },
+                    { text: "Here is my card.", score: 0, feedback: "Dead end." }
+                ]
+            },
+            {
+                q: "Owner says: 'Can you do it for ₹20,000?'",
+                options: [
+                    { text: "No, I can't.", score: 5, feedback: "Firm, but stops conversation." },
+                    { text: "For ₹20k, I can give you a template. But it won't have the inquiry filter or CRM link. Do you want a cheap site or a sales tool?", score: 10, feedback: "The 'Option Close'." },
+                    { text: "Let me check with my boss.", score: 0, feedback: "Weak." }
+                ]
+            },
+            {
+                q: "Owner says: 'Send me a proposal on WhatsApp.'",
+                options: [
+                    { text: "Sure.", score: 2, feedback: "He won't read it." },
+                    { text: "I will. But proposals are boring. Let me send you a video demo of a competitor's site we built. Watch that, then we talk price.", score: 10, feedback: "High engagement." },
+                    { text: "I only send emails.", score: 2, feedback: "Too rigid." }
+                ]
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function startGame() {
+            currentQ = 0;
+            score = 0;
+            updateScore();
+            renderQuestion();
+        }
+
+        function updateScore() {
+            document.getElementById('score-display').innerText = `Score: ${score}/${scenarios.length * 10}`;
+        }
+
+        function renderQuestion() {
+            const container = document.getElementById('game-content');
+            if (currentQ >= scenarios.length) {
+                // Game Over
+                let msg = score > 70 ? "Master Salesman! Go close some deals." : "Keep practicing, young padawan.";
+                let color = score > 70 ? "text-green-600" : "text-amber-600";
+                container.innerHTML = `
+                    <div class="text-center feedback-pop">
+                        <i class="fas fa-trophy text-5xl text-yellow-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Game Over</h3>
+                        <p class="text-4xl font-bold ${color} mb-4">${score}/100</p>
+                        <p class="text-slate-600 mb-6">${msg}</p>
+                        <button onclick="startGame()" class="bg-blue-600 text-white px-6 py-2 rounded shadow">Play Again</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const qData = scenarios[currentQ];
+            let html = `
+                <div class="feedback-pop w-full max-w-2xl mx-auto">
+                    <div class="flex justify-between text-xs text-slate-400 mb-2 uppercase tracking-wide">
+                        <span>Scenario ${currentQ + 1} of ${scenarios.length}</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-6 border-l-4 border-amber-500 pl-4 py-2 bg-slate-50 rounded-r">${qData.q}</h3>
+                    <div class="space-y-3">
+            `;
+
+            qData.options.forEach((opt, idx) => {
+                html += `
+                    <button onclick="handleAnswer(${idx})" class="w-full text-left p-4 rounded-lg border border-slate-200 hover:bg-blue-50 hover:border-blue-300 transition group">
+                        <span class="font-bold text-slate-400 mr-2 group-hover:text-blue-500">${String.fromCharCode(65+idx)}.</span> ${opt.text}
+                    </button>
+                `;
+            });
+
+            html += `</div></div>`;
+            container.innerHTML = html;
+        }
+
+        function handleAnswer(idx) {
+            const qData = scenarios[currentQ];
+            const selected = qData.options[idx];
+            score += selected.score;
+            updateScore();
+
+            const container = document.getElementById('game-content');
+            
+            // Show Feedback
+            let feedbackColor = selected.score === 10 ? "bg-green-100 border-green-500 text-green-800" : (selected.score === 5 ? "bg-yellow-100 border-yellow-500 text-yellow-800" : "bg-red-100 border-red-500 text-red-800");
+            let icon = selected.score === 10 ? "fa-check-circle" : (selected.score === 5 ? "fa-exclamation-circle" : "fa-times-circle");
+
+            container.innerHTML = `
+                <div class="feedback-pop text-center max-w-xl mx-auto pt-10">
+                    <div class="p-6 rounded-xl border-l-4 ${feedbackColor} mb-6 shadow-sm">
+                        <i class="fas ${icon} text-3xl mb-3 block"></i>
+                        <h4 class="font-bold text-lg mb-2">${selected.score} Points</h4>
+                        <p>${selected.feedback}</p>
+                    </div>
+                    <button onclick="nextQuestion()" class="bg-slate-800 text-white px-8 py-3 rounded-full hover:bg-slate-900 transition">Next Scenario <i class="fas fa-arrow-right ml-2"></i></button>
+                </div>
+            `;
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            renderQuestion();
+        }
+
+    </script>
+</body>
+</html>

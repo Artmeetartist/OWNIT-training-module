@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeeCode Sales Masterclass</title>
+    <style>
+        :root {
+            --primary: #2563eb; /* Royal Blue */
+            --primary-dark: #1e3a8a;
+            --primary-light: #60a5fa;
+            --secondary: #0f172a; /* Slate 900 */
+            --accent: #10b981; /* Emerald */
+            --accent-glow: rgba(16, 185, 129, 0.2);
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --sidebar-width: 280px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        
+        /* --- SIDEBAR --- */
+        #sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--secondary) 0%, #1e293b 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .brand {
+            padding: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            letter-spacing: -0.5px;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .brand span { color: var(--primary-light); }
+
+        .progress-container {
+            padding: 1rem 1.5rem;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .progress-label { font-size: 0.8rem; color: #94a3b8; margin-bottom: 5px; display: flex; justify-content: space-between; }
+        
+        .progress-bar-bg {
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .nav-links { list-style: none; padding: 1rem 0; }
+        
+        .nav-item {
+            padding: 0.85rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #94a3b8;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+        
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(37,99,235,0.1) 0%, transparent 100%);
+            color: white;
+            border-left-color: var(--primary-light);
+        }
+        
+        .nav-check { 
+            font-size: 10px; 
+            opacity: 0; 
+            transition: opacity 0.3s; 
+            color: var(--accent);
+        }
+        .nav-item.completed .nav-check { opacity: 1; }
+
+        /* --- MAIN CONTENT --- */
+        #main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 2.5rem;
+            max-width: 1200px;
+            padding-bottom: 100px;
+        }
+
+        section { display: none; }
+        section.active { display: block; animation: slideInRight 0.4s ease; }
+
+        h1 { font-size: 2.5rem; color: var(--secondary); margin-bottom: 0.5rem; letter-spacing: -1px; }
+        h2 { font-size: 1.8rem; color: var(--primary); margin: 2rem 0 1rem; }
+        h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--secondary); font-weight: 700; }
+        p { line-height: 1.7; margin-bottom: 1rem; color: var(--text-main); }
+        
+        .subtitle { color: var(--text-light); font-size: 1.2rem; margin-bottom: 2.5rem; font-weight: 300; }
+
+        /* --- CARDS & INTERACTION --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover { transform: translateY(-3px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        
+        .card.highlight { border-left: 5px solid var(--accent); background: linear-gradient(to right, #f0fdf4, #ffffff); }
+        .card.interactive { border: 2px dashed var(--primary-light); background: #f8fafc; cursor: pointer; }
+        .card.interactive:hover { border-color: var(--primary); background: #eff6ff; }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- FLIP CARDS --- */
+        .flip-container { perspective: 1000px; height: 260px; cursor: pointer; }
+        .flip-inner {
+            position: relative; width: 100%; height: 100%; text-align: center;
+            transition: transform 0.6s; transform-style: preserve-3d;
+        }
+        .flip-container:hover .flip-inner { transform: rotateY(180deg); }
+        
+        .flip-front, .flip-back {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 12px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .flip-front { background: white; border: 1px solid #e2e8f0; }
+        .flip-back { background: var(--secondary); color: white; transform: rotateY(180deg); }
+        .flip-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        /* --- CALCULATOR & ROI --- */
+        .calc-dashboard {
+            background: var(--secondary);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .range-wrap { position: relative; margin: 20px 0; }
+        input[type=range] {
+            width: 100%; cursor: pointer; height: 6px; background: rgba(255,255,255,0.2);
+            border-radius: 3px; -webkit-appearance: none;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%;
+            background: var(--accent); cursor: pointer; transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+        .big-stat { font-size: 3.5rem; font-weight: 800; color: var(--accent); line-height: 1; }
+        .stat-label { color: #94a3b8; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- THE DOJO (Chat Game) --- */
+        .dojo-container {
+            background: #fff; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 1px solid #e2e8f0;
+            max-width: 800px; margin: 0 auto;
+        }
+        
+        .dojo-header {
+            background: #f1f5f9; padding: 10px 20px; border-bottom: 1px solid #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .dojo-screen { height: 400px; padding: 20px; overflow-y: auto; background: #f8fafc; }
+        
+        .chat-bubble {
+            max-width: 80%; padding: 12px 18px; border-radius: 18px; margin-bottom: 15px;
+            position: relative; animation: popIn 0.3s ease;
+        }
+        .bubble-client { background: #e2e8f0; color: var(--secondary); border-bottom-left-radius: 4px; }
+        .bubble-you { background: var(--primary); color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+        
+        .dojo-controls { padding: 20px; background: white; border-top: 1px solid #e2e8f0; }
+        .choice-btn {
+            display: block; width: 100%; padding: 12px; margin-bottom: 8px;
+            background: white; border: 2px solid #e2e8f0; border-radius: 8px;
+            text-align: left; cursor: pointer; transition: all 0.2s; font-weight: 500;
+        }
+        .choice-btn:hover { border-color: var(--primary); background: #eff6ff; }
+
+        /* --- SCRIPTS & ACCORDIONS --- */
+        .script-item {
+            border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 12px;
+            background: white; overflow: hidden; transition: all 0.3s;
+        }
+        .script-header {
+            padding: 1.2rem; cursor: pointer; font-weight: 600;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .script-header:hover { background: #f8fafc; color: var(--primary); }
+        
+        .script-content {
+            display: none; padding: 1.5rem; background: #f8fafc; border-top: 1px solid #e2e8f0;
+        }
+        .script-content.open { display: block; animation: slideInRight 0.3s; }
+
+        .pro-tip-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1px solid #fcd34d; border-radius: 8px; padding: 1rem;
+            margin-top: 1rem; display: flex; gap: 10px; align-items: start;
+        }
+        .pro-tip-icon { font-size: 1.5rem; }
+        
+        /* --- DEEP DIVE SECTION --- */
+        .deep-dive {
+            background: #eff6ff; border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+        .deep-dive h4 { color: var(--primary-dark); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            padding: 0.8rem 1.8rem; border: none; border-radius: 8px;
+            font-weight: 600; cursor: pointer; transition: all 0.2s;
+            display: inline-flex; align-items: center; gap: 8px; font-size: 1rem;
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(37,99,235,0.3); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        
+        .btn-game { background: var(--secondary); color: white; width: 100%; justify-content: center; }
+        .btn-game:hover { background: #334155; }
+
+        .mobile-header { display: none; padding: 1rem; background: var(--secondary); color: white; align-items: center; justify-content: space-between; position: fixed; width: 100%; top: 0; z-index: 1001; }
+
+        @media (max-width: 768px) {
+            #sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+            #sidebar.open { transform: translateX(0); }
+            #main-content { margin-left: 0; padding: 1.5rem; padding-top: 5rem; }
+            .mobile-header { display: flex; }
+            .calc-dashboard { grid-template-columns: 1fr; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-header">
+    <div style="font-weight:700;">Dee<span style="color:var(--primary-light)">Code</span></div>
+    <button onclick="document.getElementById('sidebar').classList.toggle('open')" style="background:none; border:none; color:white; font-size:1.5rem;">☰</button>
+</div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+    <div class="brand">Dee<span>Code</span></div>
+    
+    <div class="progress-container">
+        <div class="progress-label"><span>Course Progress</span> <span id="progress-text">0%</span></div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    </div>
+
+    <ul class="nav-links">
+        <li class="nav-item active" onclick="navigate('home')">
+            <span>1. Start Here</span> <span class="nav-check">✔</span>
+        </li>
+        <li class="nav-item" onclick="navigate('business-value')">
+            <span>2. The ROI Engine</span> <span class="nav-check">✔</span>
+        </li>
+        <li class="nav-item" onclick="navigate('tech-stack')">
+            <span>3. Tech Stack Battle</span> <span class="nav-check">✔</span>
+        </li>
+        <li class="nav-item" onclick="navigate('pricing')">
+            <span>4. Pricing Calculator</span> <span class="nav-check">✔</span>
+        </li>
+        <li class="nav-item" onclick="navigate('retainer')">
+            <span>5. Recurring Revenue</span> <span class="nav-check">✔</span>
+        </li>
+        <li class="nav-item" onclick="navigate('outreach')">
+            <span>6. Outreach Scripts</span> <span class="nav-check">✔</span>
+        </li>
+        <li class="nav-item" onclick="navigate('negotiation')">
+            <span>7. Negotiation Dojo</span> <span class="nav-check">✔</span>
+        </li>
+        <li class="nav-item" onclick="navigate('proposal')">
+            <span>8. Closing The Deal</span> <span class="nav-check">✔</span>
+        </li>
+        <li class="nav-item" onclick="navigate('delivery')">
+            <span>9. Perfect Delivery</span> <span class="nav-check">✔</span>
+        </li>
+    </ul>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main-content">
+
+    <!-- 1. HOME -->
+    <section id="home" class="active">
+        <h1>Welcome to the Playbook</h1>
+        <p class="subtitle" id="typing-text"></p>
+
+        <div class="card highlight animate-pop">
+            <div style="display:flex; gap:15px; align-items:center;">
+                <div style="font-size:3rem;">🚀</div>
+                <div>
+                    <h3>Why Pest Control?</h3>
+                    <p>It is the <strong>perfect</strong> niche. High ticket value, emergency needs, and terrible competitor websites. You aren't selling a website; you are selling <em>calls</em>.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3>Your Learning Path</h3>
+        <div class="card-grid">
+            <div class="card interactive" onclick="navigate('business-value')">
+                <span style="font-size:2rem; display:block; margin-bottom:10px;">💰</span>
+                <strong>Understand Value</strong><br>
+                <small>Don't sell code. Sell ROI.</small>
+            </div>
+            <div class="card interactive" onclick="navigate('retainer')">
+                <span style="font-size:2rem; display:block; margin-bottom:10px;">🔄</span>
+                <strong>Recurring Revenue</strong><br>
+                <small>Build a $5k/mo baseline.</small>
+            </div>
+            <div class="card interactive" onclick="navigate('negotiation')">
+                <span style="font-size:2rem; display:block; margin-bottom:10px;">🥋</span>
+                <strong>The Dojo</strong><br>
+                <small>Practice closing deals live.</small>
+            </div>
+        </div>
+        
+        <div class="deep-dive">
+            <h4><span style="font-size:1.5rem">🧠</span> Mindset Shift: Freelancer vs. Partner</h4>
+            <p><strong>Freelancers</strong> ask: "What colors do you want?"<br>
+            <strong>Partners</strong> ask: "What is your most profitable pest service?"</p>
+            <p>This course teaches you to be a Partner. Partners get paid 5x more because they solve business problems.</p>
+        </div>
+    </section>
+
+    <!-- 2. BUSINESS VALUE (ROI SIMULATOR) -->
+    <section id="business-value">
+        <h1>The Business Case</h1>
+        <p class="subtitle">Use this interactive simulator to show clients why they <strong>lose money</strong> without you.</p>
+
+        <div class="calc-dashboard">
+            <div>
+                <h3>Client's Numbers</h3>
+                <div class="range-wrap">
+                    <label>Avg Customer Value (LTV)</label>
+                    <input type="range" id="custValue" min="200" max="1500" value="600" oninput="updateROI()">
+                    <div style="text-align:right; font-weight:bold; color:var(--primary-light);">$<span id="custValueDisp">600</span></div>
+                    <small style="color:#64748b; font-size:0.8rem;">(E.g., Quarterly spray contract)</small>
+                </div>
+                
+                <div class="range-wrap">
+                    <label>Missed Calls/Mo (Bad Site)</label>
+                    <input type="range" id="missedCalls" min="1" max="20" value="5" oninput="updateROI()">
+                    <div style="text-align:right; font-weight:bold; color:var(--primary-light);"><span id="missedCallsDisp">5</span> calls</div>
+                </div>
+            </div>
+
+            <div style="text-align:center; display:flex; flex-direction:column; justify-content:center;">
+                <div class="stat-label">Annual Revenue Lost</div>
+                <div class="big-stat">$<span id="lostRevenue">0</span></div>
+                <p style="margin-top:1rem; opacity:0.8;">Your website costs $2,500.<br>It pays for itself in <strong style="color:white; text-decoration:underline;" id="roiMonths">0</strong> months.</p>
+            </div>
+        </div>
+
+        <div class="deep-dive">
+            <h4>📚 Glossary for the Meeting</h4>
+            <ul style="padding-left:20px; line-height:1.6;">
+                <li><strong>LTV (Lifetime Value):</strong> How much a customer pays them over 3-5 years. Pest control has high LTV because of recurring contracts.</li>
+                <li><strong>Conversion Rate:</strong> The % of website visitors who call. A slow site has a 1% rate. A fast site has 5%. That gap is your sales pitch.</li>
+            </ul>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:2rem;" onclick="markComplete('business-value'); navigate('tech-stack')">Next: Tech Stack Battle &rarr;</button>
+    </section>
+
+    <!-- 3. TECH STACK (FLASHCARDS) -->
+    <section id="tech-stack">
+        <h1>HTML vs React: The Battle</h1>
+        <p class="subtitle">Click the cards to reveal the sales argument for each feature.</p>
+
+        <div class="card-grid">
+            <!-- Card 1 -->
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <span class="flip-icon">⚡</span>
+                        <h3>Speed & SEO</h3>
+                        <p>Which ranks better locally?</p>
+                    </div>
+                    <div class="flip-back">
+                        <h3>HTML Wins</h3>
+                        <p><strong>Argument:</strong> "React loads heavy JS bundles. My HTML sites load in 0.4 seconds. Google's 'Core Web Vitals' ranks fast sites higher for local maps."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <span class="flip-icon">🔒</span>
+                        <h3>Security</h3>
+                        <p>What about hackers?</p>
+                    </div>
+                    <div class="flip-back">
+                        <h3>HTML Wins</h3>
+                        <p><strong>Argument:</strong> "WordPress/Wix plugins get hacked daily. Static HTML has no database to hack. It is bulletproof and requires zero security updates."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="flip-container">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <span class="flip-icon">🛠️</span>
+                        <h3>Schema Markup</h3>
+                        <p>The Secret Weapon</p>
+                    </div>
+                    <div class="flip-back">
+                        <h3>HTML is Easier</h3>
+                        <p><strong>Argument:</strong> "I hand-code 'LocalBusiness' Schema.json directly into the HTML. This tells Google explicitly: 'We kill termites in Austin'. Wix templates struggle with this."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:2rem;" onclick="markComplete('tech-stack'); navigate('pricing')">Next: Calculate Price &rarr;</button>
+    </section>
+
+    <!-- 4. PRICING CALCULATOR -->
+    <section id="pricing">
+        <h1>Smart Pricing Calculator</h1>
+        <p class="subtitle">Never guess a price again. Configure the project below.</p>
+
+        <div class="card">
+            <div class="card-grid" style="align-items:start;">
+                <div>
+                    <h3>Project Scope</h3>
+                    <div style="margin-bottom:1rem;">
+                        <label style="display:block; margin-bottom:5px; font-weight:600;">Page Count: <span id="pgCount">5</span></label>
+                        <input type="range" id="pageSlider" min="1" max="15" value="5" oninput="calcPrice()">
+                    </div>
+                    
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <label class="checkbox-item"><input type="checkbox" id="chk-design" checked onchange="calcPrice()"> Custom Design ($1000)</label>
+                        <label class="checkbox-item"><input type="checkbox" id="chk-seo" checked onchange="calcPrice()"> Local SEO Setup ($500)</label>
+                        <label class="checkbox-item"><input type="checkbox" id="chk-copy" onchange="calcPrice()"> Professional Copywriting ($400)</label>
+                        <label class="checkbox-item"><input type="checkbox" id="chk-gmb" onchange="calcPrice()"> Google Business Optimization ($300)</label>
+                    </div>
+                </div>
+
+                <div style="background:var(--secondary); color:white; padding:1.5rem; border-radius:12px; text-align:center;">
+                    <div class="stat-label">Total Project Value</div>
+                    <div class="big-stat" id="finalPrice">$0</div>
+                    <div style="margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.1);">
+                        <p><strong>50% Deposit:</strong> <span id="depositPrice" style="color:var(--accent);">$0</span></p>
+                        <p style="font-size:0.9rem; opacity:0.8;">Timeline: 2 Weeks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="deep-dive">
+            <h4>💡 Pricing Psychology</h4>
+            <p>Never present just one price. Always offer 3 tiers in your proposal:</p>
+            <ol style="margin-left:20px;">
+                <li><strong>The "Anchor" (High):</strong> $5,000 (Includes Blog, CRM integration)</li>
+                <li><strong>The "Target" (Middle):</strong> $2,500 (The package above)</li>
+                <li><strong>The "Cheap" (Low):</strong> $1,500 (Basic 1-pager, no SEO)</li>
+            </ol>
+            <p>Clients naturally pick the middle option, which is exactly what you want.</p>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:1rem;" onclick="markComplete('pricing'); navigate('retainer')">Next: Recurring Revenue &rarr;</button>
+    </section>
+
+    <!-- 5. RECURRING REVENUE (NEW) -->
+    <section id="retainer">
+        <h1>Recurring Revenue Models</h1>
+        <p class="subtitle">Selling the website is the appetizer. The monthly retainer is the main course.</p>
+
+        <div class="card-grid">
+            <div class="card highlight">
+                <h3>The "Peace of Mind" Package</h3>
+                <div class="big-stat" style="font-size:2.5rem;">$50<span style="font-size:1rem; color:#64748b;">/mo</span></div>
+                <ul class="check-list" style="margin-top:1rem;">
+                    <li>Hosting (Netlify/Vercel)</li>
+                    <li>SSL Certificate Renewal</li>
+                    <li>Domain Management</li>
+                    <li><strong>Logic:</strong> "I handle the tech, you handle the bugs."</li>
+                </ul>
+            </div>
+
+            <div class="card highlight">
+                <h3>The "Growth" Package</h3>
+                <div class="big-stat" style="font-size:2.5rem;">$250<span style="font-size:1rem; color:#64748b;">/mo</span></div>
+                <ul class="check-list" style="margin-top:1rem;">
+                    <li>Everything in "Peace of Mind"</li>
+                    <li>1 Blog Post / Month</li>
+                    <li>Google Business Profile Photos</li>
+                    <li>Monthly Analytics Report</li>
+                    <li><strong>Logic:</strong> "I help you rank higher every month."</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="calc-dashboard" style="margin-top:2rem; grid-template-columns: 1fr;">
+            <div style="text-align:center;">
+                <h3>Your Monthly Income Calculator</h3>
+                <input type="range" id="retainerClients" min="0" max="50" value="10" oninput="calcRetainer()">
+                <p style="margin-top:1rem;">With <strong id="clientCount">10</strong> clients on the Growth Package:</p>
+                <div class="big-stat" id="retainerTotal">$2,500</div>
+                <p class="stat-label">Per Month (Passive Income)</p>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:2rem;" onclick="markComplete('retainer'); navigate('outreach')">Next: Outreach Scripts &rarr;</button>
+    </section>
+
+    <!-- 6. OUTREACH SCRIPTS -->
+    <section id="outreach">
+        <h1>Outreach Scripts</h1>
+        <p class="subtitle">Proven "Help-First" scripts. Don't sell; solve problems.</p>
+
+        <div class="script-item">
+            <div class="script-header" onclick="toggleScript(this)">
+                <span>📱 The "Broken Mobile" Video (Loom)</span> <span>▼</span>
+            </div>
+            <div class="script-content">
+                <span class="scenario-badge" style="background:var(--warning); padding:2px 6px; border-radius:4px; font-size:0.8rem;">Best Response Rate</span>
+                <p style="margin:10px 0;"><strong>Concept:</strong> Record a 30-sec Loom video showing their site broken on mobile.</p>
+                <div class="script-text" style="background:#fff; padding:1rem; border:1px dashed #ccc; margin-bottom:1rem;">
+                    "Hey [Name], I'm a local neighbor here in [City]. I was trying to find your number to refer a friend, but your 'Call' button is actually unclickable on iPhones.<br><br>
+                    I made a 30-second video showing you exactly what's broken so you can send it to your web guy to fix. Here is the link. Hope it helps!"
+                </div>
+            </div>
+        </div>
+
+        <div class="script-item">
+            <div class="script-header" onclick="toggleScript(this)">
+                <span>🏢 The Gatekeeper Bypass (Phone)</span> <span>▼</span>
+            </div>
+            <div class="script-content">
+                <p style="margin:10px 0;"><strong>Concept:</strong> Don't pitch the receptionist. Report a "Technical Issue".</p>
+                <div class="script-text" style="background:#fff; padding:1rem; border:1px dashed #ccc;">
+                    <strong>You:</strong> "Hi, I'm actually calling to report a bug on the website. I think it's preventing people from booking appointments. Is there a manager or owner I can leave a note with so they can fix it?"<br><br>
+                    <strong>Receptionist:</strong> "Oh, sure, let me put you through to Bob."
+                </div>
+            </div>
+        </div>
+
+        <div class="script-item">
+            <div class="script-header" onclick="toggleScript(this)">
+                <span>📧 The "Seasonal" Reactivation</span> <span>▼</span>
+            </div>
+            <div class="script-content">
+                <p style="margin:10px 0;"><strong>Concept:</strong> Use Termite/Mosquito season as the hook.</p>
+                <div class="script-text" style="background:#fff; padding:1rem; border:1px dashed #ccc;">
+                    "Hi [Name], Termite swarming season starts next week in [City]. I noticed you don't have a dedicated 'Termite Removal' page on your site, so you are invisible on Google for those searches.<br><br>
+                    I'd love to build that single page for you to prove I can bring you leads. Open to a 5-min chat?"
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top:1rem;" onclick="markComplete('outreach'); navigate('negotiation')">Next: The Negotiation Dojo &rarr;</button>
+    </section>
+
+    <!-- 7. NEGOTIATION DOJO (GAME) -->
+    <section id="negotiation">
+        <h1>The Negotiation Dojo 🥋</h1>
+        <p class="subtitle">Select a scenario and test your skills.</p>
+
+        <div class="dojo-container">
+            <div class="dojo-header">
+                <strong>Scenario:</strong>
+                <select id="dojo-scenario" onchange="resetDojo()" style="padding:5px; border-radius:4px;">
+                    <option value="price">"Too Expensive"</option>
+                    <option value="partner">"I need to ask my partner"</option>
+                </select>
+            </div>
+
+            <div class="dojo-screen" id="chat-screen">
+                <!-- Chat injected by JS -->
+            </div>
+            <div class="dojo-controls" id="dojo-controls">
+                <!-- Controls injected by JS -->
+            </div>
+        </div>
+        
+        <div id="game-feedback" style="display:none; margin-top:1rem; padding:1rem; border-radius:8px;"></div>
+    </section>
+
+    <!-- 8. PROPOSAL & CLOSING -->
+    <section id="proposal">
+        <h1>Closing & The Contract</h1>
+        <p class="subtitle">Keep it simple. Get the money.</p>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>The "Plain English" Contract</h3>
+                <p>Do not use 20-page legal jargon. Include these 4 headers:</p>
+                <ul style="padding-left:20px; line-height:1.8;">
+                    <li><strong>1. Deliverables:</strong> "5-page HTML website, Mobile Optimized, Contact Form."</li>
+                    <li><strong>2. Timeline:</strong> "First draft in 7 days. Launch in 14 days."</li>
+                    <li><strong>3. Payment:</strong> "50% Deposit ($1,250) to start. 50% on Launch."</li>
+                    <li><strong>4. Scope Creep:</strong> "Any additional pages are billed at $150/page."</li>
+                </ul>
+            </div>
+            <div class="card highlight">
+                <h3>How to ask for the Check</h3>
+                <p>Once they say "Yes", don't awkwardly wait. Say this:</p>
+                <div class="script-text" style="background:white; padding:10px; border:1px solid #ccc; margin-top:10px;">
+                    "Great. I'm excited to work with you. I've sent over the invoice for the deposit. As soon as that clears, I'll start the design work tomorrow morning. Do you want to pay via Card or Bank Transfer?"
+                </div>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="markComplete('proposal'); navigate('delivery')">Next: Perfect Delivery &rarr;</button>
+    </section>
+
+    <!-- 9. DELIVERY & ONBOARDING -->
+    <section id="delivery">
+        <h1>Delivery & Onboarding</h1>
+        <p class="subtitle">The project isn't done until they are raving fans.</p>
+
+        <div class="deep-dive" style="margin-bottom:2rem; margin-top:0;">
+            <h4>📁 The "Onboarding" Nightmare</h4>
+            <p>The #1 reason projects get delayed is <strong>waiting for content</strong>. Don't wait.</p>
+            <p><strong>The Solution:</strong> Send a "Kickoff Form" immediately after the deposit. Ask for: Logo, Service List, Service Area (Cities), and Team Photos.</p>
+        </div>
+
+        <div class="card">
+            <h3>Pre-Flight Checklist</h3>
+            <label class="checkbox-item"><input type="checkbox"> <strong>Favicon:</strong> Is the little icon in the tab?</label>
+            <label class="checkbox-item"><input type="checkbox"> <strong>Forms:</strong> Did you test the contact form to YOUR email?</label>
+            <label class="checkbox-item"><input type="checkbox"> <strong>Phone Links:</strong> Do `tel:` links work on mobile?</label>
+            <label class="checkbox-item"><input type="checkbox"> <strong>404 Page:</strong> Custom error page?</label>
+            <label class="checkbox-item"><input type="checkbox"> <strong>Google Analytics:</strong> Is GA4 connected?</label>
+        </div>
+
+        <div class="card highlight">
+            <h3>The Referral Request</h3>
+            <p>Wait 2 weeks. If they are happy, send this:</p>
+            <div class="script-text" style="background:white; padding:10px; font-style:italic;">
+                "Hey [Name], glad the site is bringing in leads! Do you know any other home service pros (plumbers, HVAC) who need an upgrade? I'd love to give them a discount since you referred them."
+            </div>
+        </div>
+        
+        <button class="btn btn-primary" onclick="markComplete('delivery'); alert('Course Completed! Go sell some sites!')">🎓 Finish Course</button>
+    </section>
+
+</main>
+
+<script>
+    // --- STATE MANAGEMENT ---
+    let progress = {
+        'home': true,
+        'business-value': false,
+        'tech-stack': false,
+        'pricing': false,
+        'retainer': false,
+        'outreach': false,
+        'negotiation': false,
+        'proposal': false,
+        'delivery': false
+    };
+
+    // --- NAVIGATION ---
+    function navigate(sectionId) {
+        // Active Section
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+
+        // Sidebar Active State
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        const activeNav = document.querySelector(`.nav-item[onclick="navigate('${sectionId}')"]`);
+        if(activeNav) activeNav.classList.add('active');
+
+        // Scroll Top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // Mark as read automatically for simple sections
+        if(sectionId === 'home') markComplete('home');
+        
+        // Close sidebar on mobile
+        if(window.innerWidth < 768) {
+            document.getElementById('sidebar').classList.remove('open');
+        }
+    }
+
+    // --- PROGRESS SYSTEM ---
+    function markComplete(sectionId) {
+        if(!progress[sectionId]) {
+            progress[sectionId] = true;
+            updateProgressBar();
+            
+            // Visual feedback on nav
+            const navItem = document.querySelector(`.nav-item[onclick="navigate('${sectionId}')"]`);
+            if(navItem) navItem.classList.add('completed');
+        }
+    }
+
+    function updateProgressBar() {
+        const total = Object.keys(progress).length;
+        const completed = Object.values(progress).filter(v => v).length;
+        const percent = Math.round((completed / total) * 100);
+        
+        document.getElementById('progress-fill').style.width = percent + '%';
+        document.getElementById('progress-text').innerText = percent + '%';
+    }
+
+    // --- TYPING ANIMATION ---
+    const textToType = "Master the art of selling high-value websites to US Pest Control businesses.";
+    let typeIndex = 0;
+    
+    function typeWriter() {
+        if (typeIndex < textToType.length) {
+            document.getElementById("typing-text").innerHTML += textToType.charAt(typeIndex);
+            typeIndex++;
+            setTimeout(typeWriter, 30);
+        }
+    }
+
+    // --- ROI SIMULATOR ---
+    function updateROI() {
+        const val = parseInt(document.getElementById('custValue').value);
+        const calls = parseInt(document.getElementById('missedCalls').value);
+        
+        document.getElementById('custValueDisp').innerText = val;
+        document.getElementById('missedCallsDisp').innerText = calls;
+        
+        // Calculation
+        const annualLoss = val * calls * 12; // Monthly calls * 12 * Value
+        const siteCost = 2500;
+        const roiMonths = (siteCost / (val * calls)).toFixed(1);
+        
+        // Animate Numbers
+        animateValue(document.getElementById('lostRevenue'), parseInt(document.getElementById('lostRevenue').innerText.replace(/,/g,'')), annualLoss, 500);
+        document.getElementById('roiMonths').innerText = roiMonths;
+    }
+    
+    function animateValue(obj, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    // --- PRICING CALCULATOR ---
+    function calcPrice() {
+        let price = 1500; // Base
+        const pages = parseInt(document.getElementById('pageSlider').value);
+        
+        // Logic
+        price += (pages - 1) * 150;
+        if(document.getElementById('chk-design').checked) price += 1000;
+        if(document.getElementById('chk-seo').checked) price += 500;
+        if(document.getElementById('chk-copy').checked) price += 400;
+        if(document.getElementById('chk-gmb').checked) price += 300;
+        
+        document.getElementById('pgCount').innerText = pages;
+        document.getElementById('finalPrice').innerText = '$' + price.toLocaleString();
+        document.getElementById('depositPrice').innerText = '$' + (price/2).toLocaleString();
+    }
+
+    // --- RETAINER CALCULATOR ---
+    function calcRetainer() {
+        const clients = document.getElementById('retainerClients').value;
+        const total = clients * 250;
+        document.getElementById('clientCount').innerText = clients;
+        document.getElementById('retainerTotal').innerText = '$' + total.toLocaleString();
+    }
+
+    // --- SCRIPT TOGGLE ---
+    function toggleScript(header) {
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('span:last-child');
+        
+        if(content.classList.contains('open')) {
+            content.classList.remove('open');
+            arrow.innerHTML = '▼';
+        } else {
+            content.classList.add('open');
+            arrow.innerHTML = '▲';
+        }
+    }
+
+    // --- DOJO GAME LOGIC ---
+    const scenarios = {
+        'price': {
+            start: "Hi, thanks for the proposal. But $2,500 is way too expensive. My nephew said he can do it for $500 on Wix.",
+            choices: [
+                { id: 'A', text: "Okay, I can lower it to $2,000 if that helps?", result: "fail", feedback: "❌ FAILED: You negotiated against yourself. Never drop price without reducing scope." },
+                { id: 'B', text: "Does he know how to setup SEO schemas?", result: "weak", feedback: "⚠️ WEAK: You are fighting on technical specs. Owners care about money." },
+                { id: 'C', text: "I understand. Do you want a cheap website, or a website that gets you customers?", result: "win", feedback: "✅ SUCCESS: You reframed the conversation from Cost to Investment." }
+            ]
+        },
+        'partner': {
+            start: "This looks good, but I need to talk to my business partner before I spend this kind of money.",
+            choices: [
+                { id: 'A', text: "Okay, let me know what he says.", result: "fail", feedback: "❌ FAILED: You lost control of the sale. You will never hear from them again." },
+                { id: 'B', text: "No problem. What specific questions do you think he will have?", result: "win", feedback: "✅ SUCCESS: You are arming them with answers or finding out the real objection." },
+                { id: 'C', text: "Can we get him on the phone right now?", result: "weak", feedback: "⚠️ RISKY: This is aggressive and might annoy them." }
+            ]
+        }
+    };
+
+    function resetDojo() {
+        const scenarioKey = document.getElementById('dojo-scenario').value;
+        const data = scenarios[scenarioKey];
+        const screen = document.getElementById('chat-screen');
+        const controls = document.getElementById('dojo-controls');
+        
+        document.getElementById('game-feedback').style.display = 'none';
+        
+        screen.innerHTML = `<div class="chat-bubble bubble-client">${data.start}</div>`;
+        
+        let buttonsHtml = '';
+        data.choices.forEach(choice => {
+            buttonsHtml += `<button class="choice-btn" onclick="playTurn('${choice.id}')">${choice.id}: "${choice.text}"</button>`;
+        });
+        controls.innerHTML = buttonsHtml;
+    }
+
+    function playTurn(choiceId) {
+        const scenarioKey = document.getElementById('dojo-scenario').value;
+        const data = scenarios[scenarioKey];
+        const choice = data.choices.find(c => c.id === choiceId);
+        const screen = document.getElementById('chat-screen');
+        const feedback = document.getElementById('game-feedback');
+        
+        screen.innerHTML += `<div class="chat-bubble bubble-you">${choice.text}</div>`;
+        
+        setTimeout(() => {
+            feedback.style.display = 'block';
+            feedback.innerHTML = choice.feedback;
+            
+            if(choice.result === 'win') {
+                feedback.style.background = '#d1fae5';
+                feedback.style.color = '#065f46';
+                document.getElementById('dojo-controls').innerHTML = `<button class="btn btn-primary btn-game" onclick="markComplete('negotiation'); alert('Scenario Passed!')">🏆 Finish Scenario</button>`;
+            } else if (choice.result === 'fail') {
+                feedback.style.background = '#fee2e2';
+                feedback.style.color = '#991b1b';
+                document.getElementById('dojo-controls').innerHTML = `<button class="btn btn-game" onclick="resetDojo()">Try Again</button>`;
+            } else {
+                feedback.style.background = '#fef3c7';
+                feedback.style.color = '#92400e';
+                document.getElementById('dojo-controls').innerHTML = `<button class="btn btn-game" onclick="resetDojo()">Try Again</button>`;
+            }
+            
+            screen.scrollTop = screen.scrollHeight;
+        }, 600);
+    }
+
+    // --- INIT ---
+    window.onload = function() {
+        typeWriter();
+        updateROI();
+        calcPrice();
+        calcRetainer();
+        resetDojo();
+    };
+
+</script>
+
+</body>
+</html>

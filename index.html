@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWNIT24 | Sales Training</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5; /* Indigo 600 */
+            --primary-glow: rgba(79, 70, 229, 0.4);
+            --secondary: #0f172a; /* Slate 900 */
+            --surface: #ffffff;
+            --surface-glass: rgba(255, 255, 255, 0.9);
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --accent-india: #f97316; /* Orange */
+            --accent-usa: #3b82f6; /* Blue */
+            --border: #e2e8f0;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(249, 115, 22, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-pill {
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            -webkit-text-fill-color: white;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #1e293b 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* --- Toggle Switch --- */
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 4rem;
+            position: sticky;
+            top: 90px;
+            z-index: 90;
+            animation: fadeInUp 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        .market-toggle {
+            background: white;
+            padding: 6px;
+            border-radius: 100px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: inline-flex;
+            position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .toggle-btn {
+            border: none;
+            background: transparent;
+            padding: 12px 32px;
+            border-radius: 100px;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 2;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-btn:hover { color: var(--text-main); }
+
+        .toggle-btn.active {
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* The sliding background pill */
+        .toggle-bg {
+            position: absolute;
+            height: calc(100% - 12px);
+            top: 6px;
+            left: 6px;
+            background: var(--primary);
+            border-radius: 100px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1;
+            box-shadow: 0 2px 10px var(--primary-glow);
+        }
+
+        /* --- Grid Layout --- */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .markets-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Default side-by-side */
+            gap: 2rem;
+            transition: all 0.5s ease;
+        }
+
+        /* Transition States for Sections */
+        .region-section {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            /* Important for grid placement when one is hidden */
+            display: block; 
+        }
+
+        .region-section.hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+
+        /* Header for each section */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .flag-icon { font-size: 2.5rem; }
+        
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            font-weight: 800;
+        }
+        
+        .section-title p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* --- Card Grid --- */
+        .niche-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* --- Card Design --- */
+        .niche-card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        .niche-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary);
+        }
+
+        .card-icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .niche-card:hover .card-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+            background: #e0e7ff;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-hot { background: #fee2e2; color: #ef4444; }
+        .badge-new { background: #dbeafe; color: #3b82f6; }
+        .badge-soon { background: #f1f5f9; color: #94a3b8; border: 1px solid #e2e8f0; }
+
+        .niche-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .niche-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .tags-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            font-size: 0.75rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: var(--text-light);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .btn-arrow {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: auto;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .niche-card:hover .btn-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* --- Utilities --- */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Stagger animations for cards */
+        .niche-grid .niche-card:nth-child(1) { animation-delay: 0.1s; }
+        .niche-grid .niche-card:nth-child(2) { animation-delay: 0.2s; }
+        .niche-grid .niche-card:nth-child(3) { animation-delay: 0.3s; }
+        .niche-grid .niche-card:nth-child(4) { animation-delay: 0.4s; }
+        .niche-grid .niche-card:nth-child(5) { animation-delay: 0.5s; }
+        /* ... add more if needed */
+
+        /* --- Responsive --- */
+        @media (max-width: 1200px) {
+            .markets-layout.split-view {
+                grid-template-columns: 1fr; /* Stack vertically on mid-size screens if showing both */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .toggle-container { top: 80px; margin-bottom: 2rem; }
+            .toggle-btn { padding: 10px 20px; font-size: 0.85rem; }
+            .niche-grid { grid-template-columns: 1fr; }
+            header { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            OWNIT24 <span class="brand-pill">Sales Training</span>
+        </div>
+        <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-light);">
+            Welcome Back, <span style="color: var(--text-main);">Master Seller</span>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1>Select Your Battleground</h1>
+        <p>Master high-value digital sales. Choose a niche below to access the complete playbook, scripts, and technical guides.</p>
+    </div>
+
+    <!-- Smart Toggle -->
+    <div class="toggle-container">
+        <div class="market-toggle">
+            <div class="toggle-bg" id="toggle-bg"></div>
+            <button class="toggle-btn" onclick="toggleMarket('india', this)" id="btn-india">
+                <span>🇮🇳</span> India Market
+            </button>
+            <button class="toggle-btn active" onclick="toggleMarket('both', this)" id="btn-both">
+                <span>🌎</span> Global View
+            </button>
+            <button class="toggle-btn" onclick="toggleMarket('usa', this)" id="btn-usa">
+                <span>🇺🇸</span> USA Market
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="markets-layout split-view" id="markets-layout">
+            
+            <!-- INDIA SECTION -->
+            <section class="region-section" id="section-india">
+                <div class="section-header" style="border-left: 4px solid var(--accent-india);">
+                    <div class="flag-icon">🇮🇳</div>
+                    <div class="section-title">
+                        <h2>India Market</h2>
+                        <p>High Volume • WhatsApp Automation • Digital Transformation</p>
+                    </div>
+                </div>
+
+                <div class="niche-grid">
+                    
+                    <a href="./india_coaching.html" class="niche-card">
+                        <span class="card-badge badge-hot">Top Pick</span>
+                        <div class="card-icon-wrapper" style="color: var(--accent-india);">🎓</div>
+                        <h3 class="niche-title">Coaching Institutes</h3>
+                        <p class="niche-desc">Automate student attendance, fee reminders, and parent updates via WhatsApp API.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">LMS</span>
+                            <span class="tech-tag">WhatsApp</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_manufacturing.html" class="niche-card">
+                        <span class="card-badge badge-new">B2B</span>
+                        <div class="card-icon-wrapper" style="color: #6366f1;">🏭</div>
+                        <h3 class="niche-title">Manufacturers</h3>
+                        <p class="niche-desc">Digital catalogs for exporters. No-price e-commerce for bulk inquiry generation.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Catalog</span>
+                            <span class="tech-tag">B2B</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_wedding.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #ec4899;">💍</div>
+                        <h3 class="niche-title">Wedding Planners</h3>
+                        <p class="niche-desc">Client login portals for itinerary management and high-res portfolio galleries.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Portal</span>
+                            <span class="tech-tag">Gallery</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_doctors.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #0ea5e9;">🩺</div>
+                        <h3 class="niche-title">Doctors & Clinics</h3>
+                        <p class="niche-desc">Live Queue Management systems to reduce waiting room chaos.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Queue Sys</span>
+                            <span class="tech-tag">Booking</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_interior.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #d97706;">🛋️</div>
+                        <h3 class="niche-title">Interior Designers</h3>
+                        <p class="niche-desc">Interactive cost estimators and 360° virtual tour project showcases.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">3D View</span>
+                            <span class="tech-tag">Calculator</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_travel.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #06b6d4;">✈️</div>
+                        <h3 class="niche-title">Travel Agencies</h3>
+                        <p class="niche-desc">Dynamic web-based itineraries that look better than PDF attachments.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Itinerary</span>
+                            <span class="tech-tag">Forms</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_caterers.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #f59e0b;">🍲</div>
+                        <h3 class="niche-title">Caterers</h3>
+                        <p class="niche-desc">Menu builders with per-plate cost estimation and booking calendars.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Menu App</span>
+                            <span class="tech-tag">Calendar</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_jewelry.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #a855f7;">💎</div>
+                        <h3 class="niche-title">Jewelry Stores</h3>
+                        <p class="niche-desc">Secure "Request Access" catalogs and "Try at Home" booking forms.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Secure Catalog</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_preschools.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #db2777;">🧸</div>
+                        <h3 class="niche-title">Preschools</h3>
+                        <p class="niche-desc">Parent portals for daily updates, event galleries, and admission forms.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Parent App</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./india_wholesale.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #475569;">📦</div>
+                        <h3 class="niche-title">Wholesalers</h3>
+                        <p class="niche-desc">Bulk order grids for fast B2B ordering and inventory display.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Bulk Form</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- USA SECTION -->
+            <section class="region-section" id="section-usa">
+                <div class="section-header" style="border-left: 4px solid var(--accent-usa);">
+                    <div class="flag-icon">🇺🇸</div>
+                    <div class="section-title">
+                        <h2>USA Market</h2>
+                        <p>High Ticket • Compliance • Local SEO • Lead Gen</p>
+                    </div>
+                </div>
+
+                <div class="niche-grid">
+                    
+                    <a href="./pest_control_sales_playbook.html" class="niche-card">
+                        <span class="card-badge badge-hot">Ready</span>
+                        <div class="card-icon-wrapper" style="color: var(--accent-usa);">🐜</div>
+                        <h3 class="niche-title">Pest Control</h3>
+                        <p class="niche-desc">High-speed emergency sites. Capture leads instantly for bed bugs/termites.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">Local SEO</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_hvac.html" class="niche-card">
+                        <span class="card-badge badge-new">Trending</span>
+                        <div class="card-icon-wrapper" style="color: #ef4444;">🔧</div>
+                        <h3 class="niche-title">HVAC & Plumbing</h3>
+                        <p class="niche-desc">Service Titan integration for dispatching. Automated appointment reminders.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">API</span>
+                            <span class="tech-tag">SMS</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_medspa.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #ec4899;">💉</div>
+                        <h3 class="niche-title">Med Spas</h3>
+                        <p class="niche-desc">Instagram integration and lead capture for high-ticket treatments like Botox.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">CRM</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_realestate.html" class="niche-card">
+                        <span class="card-badge badge-hot">Premium</span>
+                        <div class="card-icon-wrapper" style="color: #10b981;">🏘️</div>
+                        <h3 class="niche-title">Luxury Real Estate</h3>
+                        <p class="niche-desc">Custom IDX integration to steal leads back from Zillow. Mapbox search.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">IDX</span>
+                            <span class="tech-tag">Next.js</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_roofing.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #ea580c;">🏠</div>
+                        <h3 class="niche-title">Roofing</h3>
+                        <p class="niche-desc">"Storm Damage" landing pages with automated satellite quote estimation.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Estimator</span>
+                            <span class="tech-tag">Maps</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_law.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #334155;">⚖️</div>
+                        <h3 class="niche-title">Injury Lawyers</h3>
+                        <p class="niche-desc">High-trust, ADA compliant sites with secure case evaluation forms.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">ADA</span>
+                            <span class="tech-tag">Security</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_chiropractor.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #6366f1;">💆‍♂️</div>
+                        <h3 class="niche-title">Chiropractors</h3>
+                        <p class="niche-desc">Digital new patient onboarding forms to reduce front-desk paperwork.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Forms</span>
+                            <span class="tech-tag">HIPAA</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_solar.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #eab308;">☀️</div>
+                        <h3 class="niche-title">Solar Installers</h3>
+                        <p class="niche-desc">Interactive ROI Savings Calculators and Tax Credit explainer funnels.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Calc</span>
+                            <span class="tech-tag">Funnels</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_landscaping.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #16a34a;">🌳</div>
+                        <h3 class="niche-title">Landscaping</h3>
+                        <p class="niche-desc">Before/After image sliders and zip-code based service area checkers.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Sliders</span>
+                            <span class="tech-tag">Maps</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                    <a href="./usa_gyms.html" class="niche-card">
+                        <div class="card-icon-wrapper" style="color: #475569;">💪</div>
+                        <h3 class="niche-title">Gyms & Studios</h3>
+                        <p class="niche-desc">Live class schedule integration (MindBody) and digital waiver signing.</p>
+                        <div class="tags-wrapper">
+                            <span class="tech-tag">Schedule</span>
+                            <span class="tech-tag">Waivers</span>
+                        </div>
+                        <div class="btn-arrow">Open Playbook &rarr;</div>
+                    </a>
+
+                </div>
+            </section>
+            
+        </div>
+
+    </div>
+
+<script>
+    // --- Initial Layout Check ---
+    function updateLayoutForScreenSize() {
+        const width = window.innerWidth;
+        const layout = document.getElementById('markets-layout');
+        const btnBoth = document.getElementById('btn-both');
+        
+        if (btnBoth.classList.contains('active')) {
+            if (width < 1200) {
+                layout.classList.remove('split-view');
+                layout.style.gridTemplateColumns = '1fr';
+            } else {
+                layout.classList.add('split-view');
+                layout.style.gridTemplateColumns = '1fr 1fr';
+            }
+        }
+    }
+
+    // --- Toggle Logic ---
+    function toggleMarket(view, btn) {
+        const indiaSection = document.getElementById('section-india');
+        const usaSection = document.getElementById('section-usa');
+        const layout = document.getElementById('markets-layout');
+        
+        // Update Buttons
+        document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Move Background Pill
+        const bg = document.getElementById('toggle-bg');
+        // Simple calculation for visual pill movement
+        // In a real production app, use offsetLeft/Width calculations
+        if(view === 'india') {
+            bg.style.left = '6px';
+            bg.style.width = btn.offsetWidth + 'px';
+        } else if (view === 'both') {
+            bg.style.left = btn.offsetLeft + 'px';
+            bg.style.width = btn.offsetWidth + 'px';
+        } else {
+            bg.style.left = btn.offsetLeft + 'px';
+            bg.style.width = btn.offsetWidth + 'px';
+        }
+
+        // Logic
+        if (view === 'india') {
+            indiaSection.classList.remove('hidden');
+            usaSection.classList.add('hidden');
+            layout.style.gridTemplateColumns = '1fr';
+        } else if (view === 'usa') {
+            indiaSection.classList.add('hidden');
+            usaSection.classList.remove('hidden');
+            layout.style.gridTemplateColumns = '1fr';
+        } else {
+            // Both
+            indiaSection.classList.remove('hidden');
+            usaSection.classList.remove('hidden');
+            updateLayoutForScreenSize();
+        }
+    }
+
+    // Initialize pill position
+    window.onload = function() {
+        const activeBtn = document.querySelector('.toggle-btn.active');
+        const bg = document.getElementById('toggle-bg');
+        bg.style.left = activeBtn.offsetLeft + 'px';
+        bg.style.width = activeBtn.offsetWidth + 'px';
+        updateLayoutForScreenSize();
+    };
+
+    window.addEventListener('resize', updateLayoutForScreenSize);
+</script>
+
+</body>
+</html>
